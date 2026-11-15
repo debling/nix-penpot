@@ -7,9 +7,9 @@
 # reproduces that bundle with everything materialized offline: node_modules
 # from a pre-fetched pnpm store and maven/git deps from the eval-time
 # clj-nix cache, and chromium comes
-# from nixpkgs instead of `playwright install`. (The render-wasm based
-# exporter rendering postdates the 2.17.x line this package tracks, so the
-# wasm artifacts are not consumed here.)
+# from nixpkgs instead of `playwright install`. The wasm renderer artifacts
+# (upstream `pnpm run build:wasm`) come from packages/render-wasm.nix's
+# export flavor.
 {
   lib,
   stdenv,
@@ -19,7 +19,7 @@
   version,
   subSrc,
   nodejs_24,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   clojure,
@@ -38,6 +38,9 @@
   ipafont,
   wqy_zenhei,
   tlwg,
+  # Named renderWasm so pkgs.callPackage cannot auto-fill it with nixpkgs'
+  # unrelated `pkgs.wasm` (the OCaml interpreter).
+  renderWasm ? callPackage ./render-wasm.nix { inherit penpot version; },
 }:
 
 let
@@ -61,7 +64,7 @@ let
   # the browsers dir below.
   exporterSrc = subSrc penpot [ "exporter" ];
 
-  # Same storeDir workaround as frontend.nix: 2.18 adds a shared
+  # Same storeDir workaround as frontend.nix: upstream adds a shared
   # `storeDir: ../.pnpm-store` to the workspace's pnpm-workspace.yaml, which
   # breaks the per-workspace fixed-output fetch and the offline install;
   # strip it in this pre-fetch source copy (and again in the consumer build's
@@ -79,11 +82,16 @@ let
     inherit version;
     src = exporterSrcP;
     sourceRoot = "source/exporter";
-    pnpm = pnpm_11;
-    # fetcherVersion 4 is required for pnpm 11 (older fetchers are rejected).
-    fetcherVersion = 4;
-    hash = "sha256-A9XrqiWVcIchEBEB/GHHx8u7LvQtkHH1mVa+s2SZp6o=";
+    pnpm = pnpm_12;
+    fetcherVersion = 5;
+    hash = "sha256-T/PXF7ueYCRIy36uCuss94p2Fd3g5v3+5dNWSKV870M=";
   };
+
+  # The exporter cljs build imports `src/app/wasm/shared.js` and the runtime
+  # dynamically imports `resources/wasm/render-wasm.js`; both come from the
+  # wasm build's export flavor (what upstream's `pnpm run build:wasm`
+  # produces before the cljs build).
+  renderWasmExport = renderWasm.passthru.export;
 
   # Offline Clojure dependencies: eval-time cache from deps-lock.json
   # (no fixed-output derivation) + fake-git shim + short-SHA expansion.
@@ -131,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
     cljOffline.clj-builder
     makeWrapper
     nodejs_24
-    pnpm_11
+    pnpm_12
     pnpmConfigHook
   ];
 
@@ -157,12 +165,18 @@ stdenv.mkDerivation (finalAttrs: {
 
     cd exporter
 
-    # Strip 2.18's shared pnpm storeDir so the offline install uses the
+    # Strip the shared pnpm storeDir so the offline install uses the
     # fetched store (see the note on exporterSrcP).
     find .. -name pnpm-workspace.yaml -maxdepth 3 -exec sed -i '/^storeDir:/d' {} +
 
     # Materialize node_modules offline from the pre-fetched pnpm store.
     pnpmConfigHook
+
+    # The cljs build imports `src/app/wasm/shared.js` (what upstream's
+    # `pnpm run build:wasm` produces before the shadow-cljs build); the
+    # runtime artifacts are installed into the bundle below.
+    mkdir -p src/app/wasm
+    install -m644 ${renderWasmExport}/shared.js src/app/wasm/shared.js
 
     clojure -M:dev:shadow-cljs release main
 
@@ -171,12 +185,14 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i "s/%version%/${finalAttrs.version}/g" target/app.js
 
     # Assemble the runtime dir (the equivalent of upstream's target/).
-    mkdir -p $out/lib/penpot-exporter
+    mkdir -p $out/lib/penpot-exporter/resources/wasm
     cp target/app.js target/app.js.map $out/lib/penpot-exporter/
     cp package.json pnpm-lock.yaml $out/lib/penpot-exporter/
     # Upstream ships pnpm-workspace.yaml emptied out; keep the same.
     touch $out/lib/penpot-exporter/pnpm-workspace.yaml
     cp -a --preserve=links node_modules $out/lib/penpot-exporter/node_modules
+    install -m644 ${renderWasmExport}/render-wasm.js ${renderWasmExport}/render-wasm.wasm \
+      $out/lib/penpot-exporter/resources/wasm/
 
     # Pre-materialized playwright browser dir: playwright-core resolves
     # $PLAYWRIGHT_BROWSERS_PATH/chromium-<rev>/... from its own

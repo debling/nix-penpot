@@ -129,7 +129,7 @@ let
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "penpot-render-wasm-cargo-deps";
     src = penpot + "/render-wasm";
-    hash = "sha256-Qxv3feKgQe/0+43rEehoRWibCJoxvOAHFDLY3Sq5jWs=";
+    hash = "sha256-AjUbCtdG/Sg83jGLuUHif+oJMaj9N5zsfb+Ycshu0sw=";
   };
 
   # Common emcc flags, verbatim from penpot/render-wasm/_build_env, plus
@@ -151,9 +151,8 @@ let
     "-sMAX_WEBGL_VERSION=2"
     "-sEXPORT_NAME=createRustSkiaModule"
     "-sEXPORTED_RUNTIME_METHODS=GL,UTF8ToString,stringToUTF8,HEAPU8,HEAP32,HEAPU32,HEAPF32"
-    # Upstream 2.17.x builds with -sENVIRONMENT=web; the extra node/worker
-    # environments are only needed by the (post-2.17) wasm-based exporter.
-    "-sENVIRONMENT=web"
+    # node/worker are needed by the wasm-based exporter; web for the frontend.
+    "-sENVIRONMENT=web,worker,node"
     "-sMODULARIZE=1"
     "-sDISABLE_EXCEPTION_CATCHING=1"
     "-sFILESYSTEM=0"
@@ -215,20 +214,6 @@ let
         mkdir -p .cargo
         substitute "${cargoDeps}/.cargo/config.toml" .cargo/config.toml \
           --subst-var-by vendor "$PWD/cargo-vendor"
-
-        ${lib.optionalString (!isFrontend) ''
-                    # Penpot 2.17.2 predates the size-optimized profile that newer
-                    # upstream uses for the exporter flavor; add it (same definition
-                    # as current upstream render-wasm/Cargo.toml).
-                    if ! grep -q "^\[profile\.size\]" Cargo.toml; then
-                      cat >> Cargo.toml <<'PROFILES'
-
-          [profile.size]
-          inherits = "release"
-          opt-level = "z"
-          PROFILES
-                    fi
-        ''}
 
         cargo build ${cargoProfileFlag} --offline
 

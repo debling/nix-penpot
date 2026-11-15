@@ -13,7 +13,7 @@
   runCommand,
   makeWrapper,
   nodejs_24,
-  pnpm_11,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
 }:
@@ -30,7 +30,7 @@ let
   # Only the mcp/ workspace is needed from the Penpot source tree.
   mcpSrc = subSrc penpot [ "mcp" ];
 
-  # 2.18 adds a shared `storeDir: ../.pnpm-store` to the workspace's
+  # Upstream adds a shared `storeDir: ../.pnpm-store` to the workspace's
   # pnpm-workspace.yaml; our pnpm fetches are per-workspace fixed-output
   # derivations, so strip the line before the fetch (postPatch strips the
   # consumer copy).
@@ -54,17 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
   # the workspace (pnpm-lock.yaml, pnpm-workspace.yaml) lives there.
   sourceRoot = "source/mcp";
 
-  # Fixed-output fetch of the whole pnpm store (fetcherVersion 3 is
-  # unsupported for pnpm 11).
+  # Fixed-output fetch of the whole pnpm store.
   pnpmDeps = fetchPnpmDeps {
     pname = "penpot-mcp";
     inherit (finalAttrs) src sourceRoot;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-99ef/Qk3tx+etEqepQQVqAW3XL7T1Kr6qQJ7Uxf1z0Y=";
+    pnpm = pnpm_12;
+    fetcherVersion = 5;
+    hash = "sha256-lnlJL9Yd7PsAKlTi/5xngWhmefMLsOf9C71FXzdbcT4=";
   };
 
-  # 2.18's shared pnpm store config would redirect the offline install away
+  # The shared pnpm store config would redirect the offline install away
   # from the fetched store.
   postPatch = ''
     find . -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
@@ -73,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     nodejs_24
-    pnpm_11
+    pnpm_12
     pnpmConfigHook
   ];
 

@@ -76,6 +76,7 @@ Commonly tuned options (all documented inline in
 |`storage.backend`               |`"fs"`                     |`"fs"` or `"s3"` (+ endpoint/bucket/keys)                  |
 |`smtp.*` / `mailpit.enable`     |off                        |Outgoing email, or a local throwaway SMTP sink             |
 |`exporter.enable` / `mcp.enable`|`true`                     |Toggle the auxiliary services                              |
+|`adminConsole.enable`           |`true`                     |Admin console (official container image, see below)        |
 |`nginx.forceHttps`              |`false`                    |Force HTTPS (configure TLS yourself)                       |
 
 Packages are exposed through an overlay (`pkgs.penpot-backend`,
@@ -84,9 +85,22 @@ overlay is **required** for the module, its package defaults resolve
 through it (see the snippet above); it also lets you override the packages
 (per-component `services.penpot.package.*` options exist for that).
 
-## Users and admins
+## Admin console
 
-There are no default credentials, create the first user one of two ways.
+Since 2.19 the admin console is enabled by default and the backend calls
+that depend on it fail without it. It is closed source and only
+distributed as a container image, so the module runs the official
+`penpotapp/admin-console` image through podman with host networking, and
+the frontend vhost proxies it under `/admin-console`. It is on by
+default; set `services.penpot.adminConsole.enable = false` to run
+without it (this adds the upstream `disable-admin-console` flag), which
+is also what hosts without Docker Hub access need. The image tag
+follows the Penpot version and can be overridden with
+`services.penpot.adminConsole.image`. Note the image is the one
+component the VM test never exercises (the test VM runs with the
+console disabled, since it cannot pull from Docker Hub).
+
+## Users and admins
 
 **Through the UI:** open the app, hit *Register*, fill in email and
 password. If email verification is on (default), confirm through your
@@ -157,9 +171,10 @@ nix run github:jlesquembre/clj-nix/<pinned-rev>#deps-lock -- \
   --deps-include backend/deps.edn --deps-include common/deps.edn \
   --deps-include frontend/deps.edn --deps-include exporter/deps.edn \
   --alias-exclude outdated --alias-exclude jvm-repl
-# 3. if any warmed git dependency gained a version that loses a conflict
-#    (e.g. a library's transitive git pin), add its full rev + tree hash +
-#    ancestor metadata to the lock's git-deps (see existing entries)
+# 3. if the offline resolution then misses an artifact the lock generator
+#    did not record (e.g. a transitive git pin like potok's beicon v2.0, or
+#    a parent pom like slf4j-api 1.7.36), add its full rev/tree hash or
+#    artifact hash to the lock (see the existing entries)
 # 4. copy the resulting deps-lock.json over the repo-root one and rebuild
 ```
 
@@ -169,6 +184,16 @@ cache — no network fetches, no hash drift. pnpm stores under
 [`packages/`](packages/) are still hash-pinned fixed-output derivations;
 on a bump, set their `hash` to `lib.fakeHash`, build, and copy the `got:`
 hash.
+
+Two upgrade notes carried over from upstream:
+
+- **2.19.0 database migration.** File payloads moved from `file_change`
+  to `file_data`; small and medium instances migrate automatically on
+  first boot, but large ones (millions of snapshots, hundreds of GB in
+  TOAST) must run the migration by hand *before* upgrading, following the
+  [runbook](https://github.com/penpot/penpot/blob/staging/operations/2.19.0-migrate-legacy-file-data.md).
+- **2.19 admin console.** On by default; see [Admin
+  console](#admin-console).
 
 ## License
 

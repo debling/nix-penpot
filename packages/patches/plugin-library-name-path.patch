@@ -1,22 +1,14 @@
-diff --git a/frontend/src/app/plugins/library.cljs b/frontend/src/app/plugins/library.cljs
-index c7895ef7..fda13133 100644
---- a/frontend/src/app/plugins/library.cljs
-+++ b/frontend/src/app/plugins/library.cljs
-@@ -10,6 +10,7 @@
-    [app.common.data.macros :as dm]
+--- a/frontend/src/app/plugins/library.cljs	2026-11-12 01:39:11.393810206 -0300
++++ b/frontend/src/app/plugins/library.cljs	2026-11-12 01:39:44.665378825 -0300
+@@ -11,6 +11,7 @@
+    [app.common.files.tokens :as cfo]
     [app.common.files.variant :as cfv]
     [app.common.geom.point :as gpt]
 +   [app.common.path-names :as cpn]
     [app.common.schema :as sm]
     [app.common.types.color :as clr]
     [app.common.types.component :as ctk]
-@@ -32,11 +33,25 @@
-    [app.plugins.utils :as u]
-    [app.util.object :as obj]
-    [beicon.v2.core :as rx]
-+   [cuerdas.core :as str]
-    [potok.v2.core :as ptk]))
- 
+@@ -44,6 +45,19 @@
  (declare lib-color-proxy)
  (declare lib-typography-proxy)
  
@@ -36,7 +28,7 @@ index c7895ef7..fda13133 100644
  (defn lib-color-proxy? [p]
    (obj/type-of? p "LibraryColorProxy"))
  
-@@ -60,7 +75,7 @@
+@@ -67,7 +81,7 @@
       :set
       (fn [self value]
         (cond
@@ -45,7 +37,7 @@ index c7895ef7..fda13133 100644
           (u/not-valid plugin-id :name value)
  
           (not (r/check-permission plugin-id "library:write"))
-@@ -68,7 +83,7 @@
+@@ -75,7 +89,7 @@
  
           :else
           (let [color (u/proxy->library-color self)
@@ -54,7 +46,7 @@ index c7895ef7..fda13133 100644
             (st/emit! (dwl/rename-color file-id id value)))))}
  
      :path
-@@ -307,7 +322,7 @@
+@@ -328,7 +342,7 @@
       :set
       (fn [self value]
         (cond
@@ -63,7 +55,7 @@ index c7895ef7..fda13133 100644
           (u/not-valid plugin-id :name value)
  
           (not (r/check-permission plugin-id "library:write"))
-@@ -315,7 +330,7 @@
+@@ -336,7 +350,7 @@
  
           :else
           (let [typo (u/proxy->library-typography self)
@@ -72,7 +64,7 @@ index c7895ef7..fda13133 100644
             (st/emit! (-> (dwl/rename-typography file-id id value)
                           (se/add-event plugin-id))))))}
  
-@@ -754,7 +769,7 @@
+@@ -819,7 +833,7 @@
       :set
       (fn [self value]
         (cond
@@ -81,7 +73,7 @@ index c7895ef7..fda13133 100644
           (u/not-valid plugin-id :name value)
  
           (not (r/check-permission plugin-id "library:write"))
-@@ -762,7 +777,7 @@
+@@ -827,7 +841,7 @@
  
           :else
           (let [component (u/proxy->library-component self)
@@ -90,11 +82,9 @@ index c7895ef7..fda13133 100644
             (st/emit! (dwv/rename-comp-or-variant-and-main id value)))))}
  
      :path
-diff --git a/plugins/apps/plugin-api-test-suite/src/tests/library.test.ts b/plugins/apps/plugin-api-test-suite/src/tests/library.test.ts
-index 32da4f5a..4bb5d4d4 100644
---- a/plugins/apps/plugin-api-test-suite/src/tests/library.test.ts
-+++ b/plugins/apps/plugin-api-test-suite/src/tests/library.test.ts
-@@ -98,6 +98,22 @@ describe('Library', () => {
+--- a/plugins/apps/plugin-api-test-suite/src/tests/library.test.ts	2026-11-12 01:39:11.395810240 -0300
++++ b/plugins/apps/plugin-api-test-suite/src/tests/library.test.ts	2026-11-12 01:39:11.402469783 -0300
+@@ -98,6 +98,22 @@
        expect(color.opacity).toBeCloseTo(0.8, 2);
      });
  
@@ -117,7 +107,7 @@ index 32da4f5a..4bb5d4d4 100644
      test('library color converts to fill and stroke', (ctx) => {
        const color = ctx.penpot.library.local.createColor();
        color.color = '#123456';
-@@ -188,6 +204,19 @@ describe('Library', () => {
+@@ -188,6 +204,19 @@
        expect(typo.path).toBe('Text');
      });
  
@@ -137,7 +127,7 @@ index 32da4f5a..4bb5d4d4 100644
      test('typography plugin data round-trips', (ctx) => {
        const typo = ctx.penpot.library.local.createTypography();
        typo.setPluginData('k', 'v');
-@@ -279,6 +313,21 @@ describe('Library', () => {
+@@ -336,6 +365,21 @@
        expect(comp.path).toBe('Controls');
      });
  

@@ -57,7 +57,7 @@ let
 
   pythonEnv = python3.withPackages (ps: [ ps.tabulate ]);
 
-  # NOTE: upstream's docker image runs Zulu JDK 26 at 2.17.x; any JDK >= 24
+  # NOTE: upstream's docker image runs Zulu JDK 26; any JDK >= 24
   # satisfies the run.sh flags, so the nixpkgs JDK 25 is used here. Revisit
   # when bumping the penpot input.
   # Binaries the backend shells out to at runtime (image/font processing),

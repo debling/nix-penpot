@@ -7,6 +7,8 @@
 #   2. MCP plugin is built (its own pnpm workspace).
 #   3. Official plugins are built (their own pnpm workspace); the plugins
 #      runtime library is built first since the cljs build links it.
+#      The frontend's packages/ui vite build runs too (the cljs build
+#      resolves @penpot/ui from its dist).
 #   4. shadow-cljs release build of the `main` and `worker` builds.
 #   5. esbuild bundling of the JS libs.
 #   6. Asset compilation (styles, sprites, translations, templates, ...).
@@ -22,7 +24,7 @@
   stdenvNoCC,
   runCommand,
   nodejs_24,
-  pnpm_11,
+  pnpm_12,
   clojure,
   jdk25_headless,
   rsync,
@@ -54,10 +56,9 @@ let
   # One pnpm store per workspace (fetched once, reused for the offline
   # installs in the main build via pnpmConfigHook).
   #
-  # 2.18 adds a shared `storeDir: ../.pnpm-store` to every workspace's
-  # pnpm-workspace.yaml; our fetches and consumer installs are per-workspace,
-  # so strip that line before the fixed-output fetch (the main build removes
-  # it again in postPatch).
+  # Upstream workspaces share a `storeDir: ../.pnpm-store`; our fetches and
+  # consumer installs are per-workspace, so strip that line before the
+  # fixed-output fetch (the main build removes it again in postPatch).
   patchedPnpmSrc =
     name: wsrc:
     # Named "source" (see the note on `mcpSrcP` in mcp.nix): the deps FOD
@@ -74,20 +75,20 @@ let
     pname: sourceRoot: wsrc: hash:
     fetchPnpmDeps {
       inherit pname sourceRoot hash;
-      pnpm = pnpm_11;
-      fetcherVersion = 4;
+      pnpm = pnpm_12;
+      fetcherVersion = 5;
       src = patchedPnpmSrc pname wsrc;
     };
 
   frontendPnpmDeps =
     fetchWorkspaceDeps "penpot-frontend-frontend" "source/frontend" frontendSrc
-      "sha256-D68mWhWs+PX+1ysXHI05SGZtLAXAx8TAAs+qZZHGOKE=";
+      "sha256-fKEAyVjY1QorQq8pRzCQnFYxHuR3RGAbZ1LUrPTtyGQ=";
   pluginsPnpmDeps =
     fetchWorkspaceDeps "penpot-frontend-plugins" "source/plugins" pluginsSrc
-      "sha256-Tq6aSL0lHFCfQo5H94d+XNGeY2oMNYG2J8YOQhYl3T8=";
+      "sha256-1vUipi0PfganTwLTzl4vEcM81Fq9Pt4Ax385xdzD5Pc=";
   mcpPnpmDeps =
     fetchWorkspaceDeps "penpot-frontend-mcp" "source/mcp" mcpSrc
-      "sha256-99ef/Qk3tx+etEqepQQVqAW3XL7T1Kr6qQJ7Uxf1z0Y=";
+      "sha256-lnlJL9Yd7PsAKlTi/5xngWhmefMLsOf9C71FXzdbcT4=";
 
   # Upstream's deps.edn passes --sun-misc-unsafe-memory-access=allow, which
   # needs a newer JDK than the one the clojure CLI wrapper ships with.
@@ -117,12 +118,11 @@ stdenvNoCC.mkDerivation {
   # upstream issue references). Remove once the `penpot` input contains them.
   patches = [
     ./patches/plugin-library-name-path.patch
-    ./patches/plugin-typography-lineheight.patch
   ];
 
   nativeBuildInputs = [
     nodejs_24
-    pnpm_11
+    pnpm_12
     pnpmConfigHook
     clojureJdk25
     cljOffline.fake-git
@@ -137,7 +137,7 @@ stdenvNoCC.mkDerivation {
 
   postPatch = ''
     ${pinDepsEdn}
-    # 2.18's shared pnpm store config would redirect the offline installs
+    # Upstream's shared pnpm storeDir would redirect the offline installs
     # away from the fetched per-workspace stores.
     find . -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
   '';
@@ -148,9 +148,8 @@ stdenvNoCC.mkDerivation {
     VERSION = version;
     # Upstream appends the wall-clock build time (VERSION_TAG =
     # "$VERSION-$BUILD_TS"); a plain version keeps the build deterministic
-    # while still busting caches. TEMPORARY: the -fix suffix forces clients
-    # to fetch the patched bundle while the local patches are carried.
-    VERSION_TAG = "${version}-fix2";
+    # while still busting caches.
+    VERSION_TAG = version;
     # _helpers.js embeds these in the bundle when set; pin them for
     # reproducibility (upstream exports the wall clock).
     BUILD_DATE = "Thu Jan 01 00:00:00 UTC 1970";
@@ -193,6 +192,11 @@ stdenvNoCC.mkDerivation {
     # 3. Official plugins.
     (cd plugins/libs/plugins-runtime && pnpm run build)
     (cd plugins && pnpm run build:plugins)
+
+    # 3b. UI library the cljs build links against (shadow-cljs resolves
+    # `@penpot/ui` from packages/ui/dist, which the offline install
+    # leaves unbuilt).
+    (cd frontend/packages/ui && pnpm run build)
 
     # 4. Main cljs build, resolving offline from the eval-time clj-nix cache.
     ${cljOffline.setup}

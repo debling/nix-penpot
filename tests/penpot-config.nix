@@ -34,6 +34,10 @@
     smtp.username = "penpot-demo";
     smtp.passwordFile = pkgs.writeText "penpot-demo-smtp-password" "penpot-demo-smtp-password";
 
+    # The admin console only ships as a container image from Docker Hub,
+    # which the test/demo VM cannot reach; run Penpot without it.
+    adminConsole.enable = false;
+
     # Evaluation defaults mirroring the upstream docker-compose file: skip
     # the email-confirmation roundtrip on registration (the demo SMTP sink
     # still works and is reachable from the host, see below).

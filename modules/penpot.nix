@@ -42,6 +42,15 @@ let
   # Which components to start.
   exporterEnabled = cfg.exporter.enable;
   mcpEnabled = cfg.mcp.enable;
+  adminConsoleEnabled = cfg.adminConsole.enable;
+
+  # How the backend and the frontend vhost reach the admin console. The
+  # container runs with host networking, so its port is on the host.
+  adminConsoleUri = "http://127.0.0.1:${toString cfg.adminConsole.port}";
+
+  # The URI at which the vhost is reachable from the host itself (used by
+  # the exporter and the admin console to fetch pages from the frontend).
+  vhostInternalUri = "http://${vhostName}${optionalString hasListenPort ":${toString parsedPublicUri.port}"}";
 
   # Parse "scheme://host[:port][/path][?query]" into components, or null.
   parseUri =
@@ -98,6 +107,7 @@ let
       ++ optional mcpEnabled "enable-mcp"
       ++ optional isHttpUri "disable-secure-session-cookies"
       ++ optional (cfg.allowedOrigins != [ ]) "enable-cors"
+      ++ optional (!adminConsoleEnabled) "disable-admin-console"
     )
   );
   penpotFlags = derivedFlags;
@@ -162,6 +172,9 @@ let
   }
   // optionalAttrs (cfg.admins != [ ]) {
     PENPOT_ADMINS = concatStringsSep "," cfg.admins;
+  }
+  // optionalAttrs adminConsoleEnabled {
+    PENPOT_ADMIN_CONSOLE_URI = adminConsoleUri;
   }
   // optionalAttrs (cfg.storage.backend == "fs") {
     PENPOT_OBJECTS_STORAGE_BACKEND = "fs";
@@ -458,6 +471,16 @@ let
             recommendedProxySettings = true;
           };
         })
+        # Upstream nginx-admin-console-locations.conf.template. ^~ keeps the
+        # admin console's static assets away from the cache-header regex
+        # location above (upstream nests this location inside `location /`,
+        # which shields it the same way).
+        (mkIf adminConsoleEnabled {
+          "^~ /admin-console" = {
+            proxyPass = adminConsoleUri;
+            recommendedProxySettings = true;
+          };
+        })
       ];
     };
   };
@@ -514,9 +537,11 @@ in
         Penpot feature flags ({env}`PENPOT_FLAGS`). See the
         [upstream configuration docs](https://help.penpot.app/technical-guide/configuration/)
         for available flags. `enable-smtp`, `enable-mcp`,
-        `disable-secure-session-cookies` (for plain-HTTP deployments) and
+        `disable-secure-session-cookies` (for plain-HTTP deployments),
         `enable-cors` (when {option}`services.penpot.allowedOrigins` is
-        set) are appended automatically based on the module configuration,
+        set) and `disable-admin-console` (when
+        {option}`services.penpot.adminConsole.enable` is false) are
+        appended automatically based on the module configuration,
         and the resulting list is deduplicated.
       '';
       type = types.listOf types.str;
@@ -868,7 +893,7 @@ in
               {option}`services.nginx.virtualHosts.<name>.serverAliases`).
             '';
             type = types.str;
-            default = "http://${vhostName}${optionalString hasListenPort ":${toString parsedPublicUri.port}"}";
+            default = vhostInternalUri;
             defaultText = lib.literalExpression ''
               "http://" + host of publicUri + (if it has an explicit port then ":<port>" else "")
             '';
@@ -892,6 +917,52 @@ in
             '';
             type = types.nullOr types.str;
             default = null;
+          };
+        };
+      };
+    };
+
+    adminConsole = mkOption {
+      description = ''
+        The Penpot admin console. Since 2.19 it is enabled by default and
+        the backend calls that depend on it fail without it. It is closed
+        source and only distributed as a container image, so this module
+        runs it through `virtualisation.oci-containers` (podman) with host
+        networking. Setting
+        {option}`services.penpot.adminConsole.enable` to false adds the
+        upstream `disable-admin-console` flag and skips the container.
+      '';
+      type = types.submodule {
+        options = {
+          enable = mkEnableOption "the Penpot admin console" // {
+            default = true;
+          };
+          image = mkOption {
+            description = "Admin console container image.";
+            type = types.str;
+            default = "docker.io/penpotapp/admin-console:${cfg.package.backend.version}";
+            defaultText = lib.literalExpression ''"docker.io/penpotapp/admin-console:<penpot version>"'';
+          };
+          port = mkOption {
+            description = ''
+              Port the admin console listens on. Host networking exposes it
+              on the host; the default firewall keeps a non-loopback bind
+              off the LAN.
+            '';
+            type = types.port;
+            default = 3000;
+          };
+          internalUri = mkOption {
+            description = ''
+              URI the admin console uses to fetch pages from the frontend
+              ({env}`PENPOT_INTERNAL_URI`), like
+              {option}`services.penpot.exporter.internalUri`.
+            '';
+            type = types.str;
+            default = vhostInternalUri;
+            defaultText = lib.literalExpression ''
+              "http://" + host of publicUri + (if it has an explicit port then ":<port>" else "")
+            '';
           };
         };
       };
@@ -1043,6 +1114,52 @@ in
     }
 
     {
+      # The admin console only ships as a container image (upstream does not
+      # publish its source). Host networking keeps it on the host loopback,
+      # so it reaches PostgreSQL and the vhost like the native services do.
+      virtualisation.oci-containers.containers.penpot-admin-console = mkIf adminConsoleEnabled {
+        image = cfg.adminConsole.image;
+        # Default unit name would be podman-<name>; the secret/env wiring
+        # below merges into the unit, so keep the plain name.
+        serviceName = "penpot-admin-console";
+        autoStart = true;
+        environmentFiles = [ "/run/penpot-admin-console/env" ];
+        extraOptions = [ "--network=host" ];
+      };
+
+      # The container reads its configuration from an env file rendered on
+      # every start; secrets come in as credentials and never touch the
+      # store.
+      systemd.services.penpot-admin-console = mkIf adminConsoleEnabled {
+        after = optional databaseCreateLocally "penpot-db-setup.service";
+        serviceConfig = {
+          RuntimeDirectory = "penpot-admin-console";
+          RuntimeDirectoryMode = "0700";
+          LoadCredential = [
+            "secret-key:${cfg.secretKeyFile}"
+          ]
+          ++ optional (cfg.database.passwordFile != null) "database-password:${cfg.database.passwordFile}";
+        };
+        preStart = ''
+          {
+            echo "PENPOT_PUBLIC_URI=${cfg.publicUri}"
+            echo "PENPOT_INTERNAL_URI=${cfg.adminConsole.internalUri}"
+            echo "PENPOT_DATABASE_URI=${databaseUriFinal}"
+            ${optionalString (databaseCreateLocally || cfg.database.username != null) ''
+              echo "PENPOT_DATABASE_USERNAME=${
+                if databaseCreateLocally then cfg.database.user else cfg.database.username
+              }"
+            ''}
+            echo "PENPOT_SECRET_KEY=$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/secret-key")"
+            ${optionalString (cfg.database.passwordFile != null) ''
+              echo "PENPOT_DATABASE_PASSWORD=$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/database-password")"
+            ''}
+          } > /run/penpot-admin-console/env
+        '';
+      };
+    }
+
+    {
       # Dependency services when provisioned locally.
       services.postgresql = mkIf databaseCreateLocally {
         enable = mkDefault true;
@@ -1170,6 +1287,18 @@ in
         {
           assertion = !mcpEnabled || cfg.nginx.enable;
           message = "services.penpot.mcp requires services.penpot.nginx.enable (the frontend proxies /mcp/* to it).";
+        }
+        {
+          assertion = !adminConsoleEnabled || cfg.nginx.enable;
+          message = "services.penpot.adminConsole requires services.penpot.nginx.enable (the frontend proxies /admin-console to it).";
+        }
+        {
+          assertion = !adminConsoleEnabled || !lib.elem "disable-admin-console" cfg.flags;
+          message = ''
+            remove "disable-admin-console" from services.penpot.flags; the
+            admin console is disabled with
+            services.penpot.adminConsole.enable = false instead.
+          '';
         }
         {
           assertion =

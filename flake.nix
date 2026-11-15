@@ -11,7 +11,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    penpot.url = "github:penpot/penpot/2.18.3";
+    penpot.url = "github:penpot/penpot/2.19.1";
     penpot.flake = false;
 
     # Clojure dependency locking (deps-lock.json) + eval-time dep cache
@@ -58,27 +58,13 @@
         };
 
       penpotVersion =
-        # Keep in sync with the `penpot` input pin. Upstream leaves
-        # package.json's version stale ("2.17.0" even for 2.18.3), so
-        # mkPenpotVersion's package.json read lies; pin the real release
-        # instead. Changing this also changes asset version-tag URLs.
-        "2.18.3";
+        # Upstream leaves package.json's version stale ("2.17.0"), so pin
+        # the real release here; keep in sync with the `penpot` input.
+        # Changing this also changes asset version-tag URLs.
+        "2.19.1";
     in
     {
       lib = {
-        mkPenpotVersion =
-          src:
-          let
-            pkg = builtins.readFile (src + "/package.json");
-            pkgVersion = builtins.match ".*\"version\": \"([^\"]+)\".*" pkg;
-          in
-          if pkgVersion != null then
-            builtins.head pkgVersion
-          else if src ? shortRev then
-            src.shortRev
-          else
-            "dev";
-
         # Restrict a source tree to a set of top-level paths (directories or
         # files). `paths` entries are matched against the path relative to
         # `src`, so "backend" keeps "backend" itself and everything below it.
@@ -122,7 +108,7 @@
           };
           penpot-render-wasm = penpotRenderWasm;
           # Exposed separately so CI/flake-check keeps building the export
-          # flavor (nothing consumes it on the 2.17.x line).
+          # flavor (consumed by the exporter's wasm renderer).
           penpot-render-wasm-export = penpotRenderWasm.passthru.export;
           penpot-frontend = callPackage ./packages/frontend.nix {
             inherit penpot;
