@@ -6,6 +6,10 @@
   penpot,
 }:
 runCommand "penpot-imagemagick-policy" { } ''
-  install -Dm644 "${penpot}/docker/images/files/imagemagick-policy.xml" \
-    "$out/etc/ImageMagick-7/policy.xml"
+  install -Dm644 "${
+    builtins.path {
+      name = "imagemagick-policy.xml";
+      path = "${penpot}/docker/images/files/imagemagick-policy.xml";
+    }
+  }" "$out/etc/ImageMagick-7/policy.xml"
 ''

@@ -96,6 +96,11 @@
             inherit penpot;
             version = penpotVersion;
           };
+          penpotMcp = callPackage ./packages/mcp.nix {
+            inherit penpot;
+            version = penpotVersion;
+            inherit (self.lib) subSrc;
+          };
         in
         {
           penpot-backend = callPackage ./packages/backend.nix {
@@ -111,17 +116,16 @@
             inherit penpot;
             version = penpotVersion;
             inherit (self.lib) subSrc;
+            renderWasm = penpotRenderWasm;
+            mcpPnpmDeps = penpotMcp.passthru.pnpmDeps;
           };
           penpot-exporter = callPackage ./packages/exporter.nix {
             inherit penpot;
             version = penpotVersion;
             inherit (self.lib) subSrc;
+            renderWasm = penpotRenderWasm;
           };
-          penpot-mcp = callPackage ./packages/mcp.nix {
-            inherit penpot;
-            version = penpotVersion;
-            inherit (self.lib) subSrc;
-          };
+          penpot-mcp = penpotMcp;
           default = self.packages.${system}.penpot-backend;
         }
       );

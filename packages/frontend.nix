@@ -32,6 +32,7 @@
   # Named renderWasm (not `wasm`) so pkgs.callPackage cannot auto-fill it
   # with nixpkgs' unrelated `pkgs.wasm` (the OCaml interpreter).
   renderWasm ? callPackage ./render-wasm.nix { inherit penpot version; },
+  mcpPnpmDeps ? (callPackage ./mcp.nix { inherit penpot version subSrc; }).passthru.pnpmDeps,
 }:
 
 let
@@ -49,7 +50,6 @@ let
     "plugins"
   ];
   pluginsSrc = subSrc penpot [ "plugins" ];
-  mcpSrc = subSrc penpot [ "mcp" ];
 
   # One pnpm store per workspace (fetched once, reused for the offline
   # installs in the main build via pnpmConfigHook).
@@ -61,9 +61,6 @@ let
   pluginsPnpmDeps =
     pnpmWorkspace.fetchWorkspaceDeps "penpot-frontend-plugins" "source/plugins" pluginsSrc
       "sha256-06mmzmHjnNheRwSV3DUvBc6H0+CP7cKN8/XPksLSJN0=";
-  mcpPnpmDeps =
-    pnpmWorkspace.fetchWorkspaceDeps "penpot-frontend-mcp" "source/mcp" mcpSrc
-      "sha256-59qzEnQPrx4hc3tKfMXmABaOUC7fZ8kBNxWoSHqIK/Y=";
 
   # Upstream's JVM flags need JDK >= 23; nixpkgs' default clojure CLI
   # bundles JDK 21.
