@@ -103,6 +103,14 @@ stdenvNoCC.mkDerivation {
       --replace-fail 'org.clojure/tools.namespace {:mvn/version "RELEASE"}' 'org.clojure/tools.namespace {:mvn/version "1.5.1"}' \
       --replace-fail 'com.bhauman/rebel-readline {:mvn/version "RELEASE"}' 'com.bhauman/rebel-readline {:mvn/version "0.1.11"}'
     find . -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
+    # Skip fetching 1,910 Google Fonts in the offline sandbox (produces the
+    # same 1-font sprite without 5,730 failed HTTP attempts).
+    substituteInPlace frontend/scripts/build-fonts-preview.js \
+      --replace-fail 'return [...builtin, ...google];' 'return builtin;'
+    # Upstream uses :cache-dir instead of shadow-cljs's :cache-root, so
+    # $CACHE doesn't isolate .shadow-cljs/jar-manifest/ between parallel builds.
+    substituteInPlace frontend/shadow-cljs.edn \
+      --replace-fail ':cache-dir #shadow/env ["CACHE" :default ".shadow-cljs"]' ':cache-root #shadow/env ["CACHE" :default ".shadow-cljs"]'
   '';
 
   env = {
@@ -120,17 +128,21 @@ stdenvNoCC.mkDerivation {
   };
 
   preBuild = ''
-    # pnpmConfigHook honors two variables: $pnpmRoot (where the workspace
-    # lives; the hook pushd's into it) and $pnpmDeps (the fetched store,
-    # visible to the hook via bash dynamic scoping from the local).
+    # pnpmConfigHook honors $pnpmRoot and $pnpmDeps (via bash dynamic
+    # scoping). Run plugins/mcp in background subshells with isolated HOMEs
+    # and frontend in the foreground so pnpmConfigHook exports into this shell.
     installWorkspace() {
       local pnpmRoot="$1" pnpmDeps="$2"
+      export HOME="$TMPDIR/home-$pnpmRoot"
+      mkdir -p "$HOME"
       pnpmConfigHook
     }
 
+    installWorkspace plugins ${pluginsPnpmDeps} & pid_pl=$!
+    installWorkspace mcp ${mcpPnpmDeps} & pid_mcp=$!
     installWorkspace frontend ${frontendPnpmDeps}
-    installWorkspace plugins ${pluginsPnpmDeps}
-    installWorkspace mcp ${mcpPnpmDeps}
+    wait "$pid_pl"
+    wait "$pid_mcp"
 
     # sass-embedded ships a prebuilt dart VM expecting the host loader.
     sassPkg=${
@@ -164,7 +176,12 @@ stdenvNoCC.mkDerivation {
     # Main cljs build, resolving offline from the eval-time clj-nix cache.
     ${cljOffline.setup}
 
-    (cd frontend && pnpm run build:app:main)
+    # Run :main and :worker shadow-cljs release builds in parallel with
+    # separate cache roots to avoid racing on .shadow-cljs/jar-manifest/.
+    (cd frontend && clojure -M:dev:shadow-cljs release main) & pid_main=$!
+    (cd frontend && CACHE=.shadow-cljs-worker CLJ_CACHE="$TMPDIR/cp_cache-worker" clojure -M:dev:shadow-cljs release worker) & pid_worker=$!
+    wait "$pid_main"
+    wait "$pid_worker"
     (cd frontend && pnpm run build:app:libs)
     (cd frontend && pnpm run build:app:assets)
 
