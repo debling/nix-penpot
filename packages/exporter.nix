@@ -10,12 +10,12 @@
 # renderer artifacts from packages/render-wasm.nix's export flavor.
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   callPackage,
   penpot,
   version,
   subSrc,
-  nodejs_24,
+  nodejs-slim_24,
   pnpm_12,
   pnpmConfigHook,
   clojure,
@@ -93,13 +93,13 @@ let
   # $PLAYWRIGHT_BROWSERS_PATH (see its registry: EXECUTABLE_PATHS differ
   # between linux-x64 and linux-arm64); the install phase checks them
   # against the vendored playwright-core at build time.
-  chromeDir = if stdenv.hostPlatform.isx86_64 then "chrome-linux64" else "chrome-linux";
+  chromeDir = if stdenvNoCC.hostPlatform.isx86_64 then "chrome-linux64" else "chrome-linux";
   headlessShellDir =
-    if stdenv.hostPlatform.isx86_64 then "chrome-headless-shell-linux64" else "chrome-linux";
+    if stdenvNoCC.hostPlatform.isx86_64 then "chrome-headless-shell-linux64" else "chrome-linux";
   headlessShellBin =
-    if stdenv.hostPlatform.isx86_64 then "chrome-headless-shell" else "headless_shell";
+    if stdenvNoCC.hostPlatform.isx86_64 then "chrome-headless-shell" else "headless_shell";
 in
-stdenv.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "penpot-exporter";
   inherit version;
 
@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
     cljOffline.fake-git
     cljOffline.clj-builder
     makeWrapper
-    nodejs_24
+    nodejs-slim_24
     pnpm_12
     pnpmConfigHook
   ];
@@ -124,6 +124,12 @@ stdenv.mkDerivation (finalAttrs: {
   # disabled), after cd'ing into the exporter workspace.
   dontPnpmConfigure = true;
   dontBuild = true;
+  # Skip scanning 12k+ JS/JSON files in node_modules (the only ELFs are
+  # vendored bare-* prebuilds for unused targets).
+  dontStrip = true;
+  dontPatchELF = true;
+  noAuditTmpdir = true;
+  pnpmInstallFlags = [ "--prod" ];
 
   installPhase = ''
     runHook preInstall
@@ -155,6 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp package.json pnpm-lock.yaml $out/lib/penpot-exporter/
     # Upstream ships pnpm-workspace.yaml emptied out; keep the same.
     touch $out/lib/penpot-exporter/pnpm-workspace.yaml
+    rm -f node_modules/.modules.yaml node_modules/.pnpm-workspace-state-v1.json
     cp -a --preserve=links node_modules $out/lib/penpot-exporter/node_modules
     install -m644 ${renderWasmExport}/render-wasm.js ${renderWasmExport}/render-wasm.wasm \
       $out/lib/penpot-exporter/resources/wasm/
@@ -162,16 +169,17 @@ stdenv.mkDerivation (finalAttrs: {
     # Pre-materialized playwright browser dir: playwright-core resolves
     # $PLAYWRIGHT_BROWSERS_PATH/chromium-<rev>/... from its own
     # browsers.json, so derive the revision from the exporter's tree and
-    # point both chromium flavors at the nixpkgs build.
+    # point both chromium flavors at the unwrapped nixpkgs headless build
+    # (skips ~650 MiB of GTK/PipeWire/GStreamer desktop wrapper deps).
     # The headless-shell slot is served by the full chromium build (nixpkgs
     # does not package the separate headless shell).
     pwRevision=$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).browsers.find(b => b.name === 'chromium').revision" \
       node_modules/.pnpm/playwright-core@*/node_modules/playwright-core/browsers.json)
     browsers=$out/lib/penpot-exporter-browsers
     mkdir -p $browsers/chromium-$pwRevision/${chromeDir}
-    ln -s ${chromium}/bin/chromium $browsers/chromium-$pwRevision/${chromeDir}/chrome
+    ln -s ${chromium.browser}/libexec/chromium/chromium $browsers/chromium-$pwRevision/${chromeDir}/chrome
     mkdir -p $browsers/chromium_headless_shell-$pwRevision/${headlessShellDir}
-    ln -s ${chromium}/bin/chromium \
+    ln -s ${chromium.browser}/libexec/chromium/chromium \
       $browsers/chromium_headless_shell-$pwRevision/${headlessShellDir}/${headlessShellBin}
 
     # Fail the build if playwright-core's registry does not resolve the
@@ -185,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
     ' "$PWD/$pwCoreDir"
 
     mkdir -p $out/bin
-    makeWrapper ${nodejs_24}/bin/node $out/bin/penpot-exporter \
+    makeWrapper ${nodejs-slim_24}/bin/node $out/bin/penpot-exporter \
       --add-flags "$out/lib/penpot-exporter/app.js" \
       --chdir $out/lib/penpot-exporter \
       --prefix PATH : ${
@@ -194,7 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
           poppler-utils
           potrace
           netpbm
-          nodejs_24
+          nodejs-slim_24
         ]
       } \
       --set NODE_ENV production \
