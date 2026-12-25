@@ -35,13 +35,6 @@ let
     "CHANGES.md"
   ];
 
-  # Replaces stripJavaArchivesHook: a stdlib-python deterministic repack of the
-  # uberjar, replicating strip-nondeterminism's jar/zip handlers (see the
-  # script's docstring for the full list). Its per-member reorder is O(n^2),
-  # which cost ~32 minutes on this jar's 54000 entries; this does it in ~20 s.
-  jarNormalizer = ./jar-strip-deterministic.py;
-in
-let
   # sfnt2woff/woff2sfnt are not in nixpkgs; see backend-woff-tools.nix.
   woff-tools = callPackage ./backend-woff-tools.nix { };
 
@@ -145,8 +138,6 @@ stdenv.mkDerivation {
     cljOffline.fake-git
     cljOffline.clj-builder
     makeWrapper
-    # Runs jarNormalizer on the uberjar during fixup.
-    python3
   ];
 
   configurePhase = ''
@@ -179,12 +170,8 @@ stdenv.mkDerivation {
 
     install -Dm644 backend/target/penpot.jar "$share/penpot.jar"
     install -Dm644 backend/resources/log4j2.xml "$share/log4j2.xml"
-    cp -r "${builtinTemplates}/templates" "$share/builtin-templates"
+    ln -s "${builtinTemplates}/templates" "$share/builtin-templates"
     echo "$version" > "$share/version.txt"
-
-    # Deterministic repack (see jarNormalizer). The uber task stamps
-    # entries with wall-clock time, so this can't be skipped.
-    python3 ${jarNormalizer} "$share/penpot.jar"
 
     # manage.py hardcodes the prepl endpoint as the argparse default; patch
     # it to honor the PREPL_URI environment variable instead.
