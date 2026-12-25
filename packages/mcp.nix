@@ -9,9 +9,9 @@
   penpot,
   version,
   subSrc,
-  stdenv,
+  stdenvNoCC,
   makeWrapper,
-  nodejs_24,
+  nodejs-slim_24,
   pnpm_12,
   pnpmConfigHook,
 }:
@@ -28,7 +28,7 @@ let
 
   pnpmWorkspace = callPackage ./pnpm-workspace.nix { };
 in
-stdenv.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "penpot-mcp";
   inherit version;
 
@@ -43,10 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     makeWrapper
-    nodejs_24
+    nodejs-slim_24
     pnpm_12
     pnpmConfigHook
   ];
+
+  # Skip scanning 5.8k+ JS/JSON files in node_modules. Both native ELFs
+  # (sharp, libvips) are already stripped upstream with $ORIGIN RPATHs.
+  dontStrip = true;
+  dontPatchELF = true;
+  noAuditTmpdir = true;
 
   # Same build as upstream `mcp/scripts/build` (build-types is not part of
   # it; ApiDocs loads the committed data/api_types.yml at runtime).
@@ -77,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     # The server resolves data/ relative to the working directory, so the
     # wrapper chdirs into the runtime before exec'ing. Defaults to the
     # multi-user docker runtime; override arguments with PENPOT_MCP_ARGS.
-    makeWrapper ${lib.getExe nodejs_24} $out/bin/penpot-mcp \
+    makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/penpot-mcp \
       --chdir $out/lib/penpot-mcp \
       --set-default PENPOT_MCP_SERVER_HOST 127.0.0.1 \
       --add-flags 'index.js' \
