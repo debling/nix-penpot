@@ -226,7 +226,7 @@ let
 
       env = {
         CARGO_BUILD_TARGET = wasmTarget;
-        RUSTFLAGS = "-C target-feature=+simd128";
+        RUSTFLAGS = "-C target-feature=+simd128 --remap-path-prefix=${cargoDeps}=/cargo-vendor";
         SKIA_BINARIES_URL = "file://${skiaBinaries}";
         EM_CACHE = emccSysrootCache;
         EM_FROZEN_CACHE = "1";
