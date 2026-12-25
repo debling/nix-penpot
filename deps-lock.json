@@ -60,6 +60,14 @@
       "hash": "sha256-tJmzBNBzh0xGovNghIBAIoYe39LZt/JpvtX1ev/rSfk="
     },
     {
+      "lib": "penpot/tokenscript-interpreter",
+      "url": "https://github.com/penpot/tokenscript-interpreter.git",
+      "rev": "20db9b16de4562959dc9bdffbb723ec667c86e8c",
+      "tag": "v0.2.0",
+      "git-dir": "https/github.com/penpot/tokenscript-interpreter",
+      "hash": "sha256-OgjIbGHpsj9rACyJRUO1IpBY/tQ6qGrGt8FFh6Y7Zso="
+    },
+    {
       "lib": "funcool/beicon2",
       "url": "https://github.com/funcool/beicon.git",
       "rev": "e7135e040c7bb72f4dee4eb758c7964fe9274c1d",
@@ -83,14 +91,14 @@
       "hash": "sha256-WUXPjq14D3SX6G8piWPyeGgdUZrpshvpSfrFQg8F01A="
     },
     {
-      "mvn-path": "at/yawk/lz4/lz4-java/1.12.0/lz4-java-1.12.0.jar",
+      "mvn-path": "at/yawk/lz4/lz4-java/1.14.1/lz4-java-1.14.1.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-McKHBB6rQfJFnpNlnUkWLv8BWg64WId+HF6dzOGhDCY="
+      "hash": "sha256-AtHOuEjVEPziKPZv6+4yVJeN99cNU9pHKpjrO1z5yq8="
     },
     {
-      "mvn-path": "at/yawk/lz4/lz4-java/1.12.0/lz4-java-1.12.0.pom",
+      "mvn-path": "at/yawk/lz4/lz4-java/1.14.1/lz4-java-1.14.1.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-UusxkvioR2bY22EBvd44jnD7/MQFJdWVgjy/FCaTC44="
+      "hash": "sha256-PLbthJUoagIkxlUqECdcigVA2yre0QucC4Ye1MP5wJc="
     },
     {
       "mvn-path": "binaryage/devtools/1.0.7/devtools-1.0.7.jar",
@@ -313,14 +321,14 @@
       "hash": "sha256-h2ulOH2EfKM1RH6jSt9UKxfRsHdI7L3JAahwv8x3qDM="
     },
     {
-      "mvn-path": "com/cognitect/transit-clj/1.1.363/transit-clj-1.1.363.jar",
+      "mvn-path": "com/cognitect/transit-clj/1.2.372/transit-clj-1.2.372.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-vnISkDNKlgAvb75lZrBy/YmOYgveZCPtNhBunm9aVwE="
+      "hash": "sha256-FYpoCgUamQ/Ewt+XqmYkoXl8UbMCA/a2Nu0G80O9b0s="
     },
     {
-      "mvn-path": "com/cognitect/transit-clj/1.1.363/transit-clj-1.1.363.pom",
+      "mvn-path": "com/cognitect/transit-clj/1.2.372/transit-clj-1.2.372.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-bzbdiLF1U1+qT1iLgzYlW49/eW/XheSWo3+H3N+pgs8="
+      "hash": "sha256-hsFHfIEK9ALag0gUVlgwt3IouVYeuhPP85TpPh1K/tE="
     },
     {
       "mvn-path": "com/cognitect/transit-cljs/0.8.280/transit-cljs-0.8.280.jar",
@@ -338,14 +346,14 @@
       "hash": "sha256-0dY8gBS4tmQt0KrHBjNmv/y47d1Y4nYv2oyCtFtv58E="
     },
     {
-      "mvn-path": "com/cognitect/transit-java/1.1.406/transit-java-1.1.406.jar",
+      "mvn-path": "com/cognitect/transit-java/1.2.416/transit-java-1.2.416.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-zWcQX3PAGQ91lxrM+2iUzK1o+4ipek/tkWb/sc/rBw4="
+      "hash": "sha256-ji8KZsWlIcr1JrFlbFT8wxxNVGhpFklOkMYgRGYutlI="
     },
     {
-      "mvn-path": "com/cognitect/transit-java/1.1.406/transit-java-1.1.406.pom",
+      "mvn-path": "com/cognitect/transit-java/1.2.416/transit-java-1.2.416.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-73nrZYTkvnU8RDR711QPTitVk4GiFfEJsdc9XDs3qE0="
+      "hash": "sha256-ti2lOSJyQ88i5qLVJedSrw3lUlEn5bD6K4xjLBobHJY="
     },
     {
       "mvn-path": "com/cognitect/transit-js/0.8.874/transit-js-0.8.874.jar",
@@ -358,14 +366,14 @@
       "hash": "sha256-J7yW4q+cn66bWF0QAHRTLp9FRZ9R3QYJA50TjHqtUbg="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+      "mvn-path": "com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-Id21mIB9OlGodnBOuXnZKW4cam9Hqxgm/4jG1qEnotA="
+      "hash": "sha256-5bYMMIjgiHspD/kiY5Q1RYmh2tWDdDlEt/VThmEFa0w="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.pom",
+      "mvn-path": "com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-OMO6UqDq3j4+rMWxNJnVbhA4zLrY7Eu3lCbcIUMrRtA="
+      "hash": "sha256-gNglL0di1S9xRWZ8SQgl5V+3YH8KZrg075o83fvRSSs="
     },
     {
       "mvn-path": "com/fasterxml/jackson/core/jackson-core/2.22.2/jackson-core-2.22.2.pom",
@@ -373,14 +381,14 @@
       "hash": "sha256-0oKc/vTDDSAOBNf2UAm0sRKkY4Kq30U0ow3X+QyxZOU="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+      "mvn-path": "com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-ilARJqOFslhBkV2DlQj4pm4qDbyKZwnQVe87PoUrCUw="
+      "hash": "sha256-RJeYvrTE7CbenMJbOcohmANog/uQXKloy+9xNtGaJdk="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.pom",
+      "mvn-path": "com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-vHTBiyTz67/UJ0Hysps37KmyXlEub6et139pc87lC/E="
+      "hash": "sha256-hlcm26A6bFjSd80E9LrSDVofxmr4Duxc+TkxXC2ifro="
     },
     {
       "mvn-path": "com/fasterxml/jackson/core/jackson-databind/2.22.2/jackson-databind-2.22.2.pom",
@@ -388,14 +396,14 @@
       "hash": "sha256-qQOqxCIXJXgzQcjH0wzO5DwbWvZ/8BMl0sW8iG0AlB8="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+      "mvn-path": "com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-VW21Q54gYRQ0YEP2jSAEl9yWoLymKjYKgXhAkuvQ4Kk="
+      "hash": "sha256-q9Ht0nNsdk2gP+bLep3nDUjdChmK7RMWBMVkv/YvnME="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.pom",
+      "mvn-path": "com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-J6XGZXuVXQiNr1hvK+l2kiTjNhirT0RoKhs27Zj3uQQ="
+      "hash": "sha256-FNG7YVaO1HDqIeJfvjK0MSLDivbZXA4pRYJHkFPMxBM="
     },
     {
       "mvn-path": "com/fasterxml/jackson/dataformat/jackson-dataformat-cbor/2.17.0/jackson-dataformat-cbor-2.17.0.jar",
@@ -423,14 +431,14 @@
       "hash": "sha256-En8herLMwy5yGiCNxdGNERJq+Q+tvdeL/Hjq4fcT/mY="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.2/jackson-datatype-jsr310-2.22.2.jar",
+      "mvn-path": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.3/jackson-datatype-jsr310-2.22.3.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-nfccx/s3gf0L7WwF7rv6izkpKkn1YZ52/dDYifZMjzM="
+      "hash": "sha256-7HBS7kjJ2HO7gUgzimQ/As+JwB0DXdIZQRRzAw1tKyI="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.2/jackson-datatype-jsr310-2.22.2.pom",
+      "mvn-path": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.3/jackson-datatype-jsr310-2.22.3.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-nnkuLz/3MhHpqUx4nk/ONGo4/8Ekpo2ngt6XoY5duPs="
+      "hash": "sha256-o60w0okruCnS08U19SN57qxpJPJcGA/uvR8uNMA7hoI="
     },
     {
       "mvn-path": "com/fasterxml/jackson/jackson-base/2.17.0/jackson-base-2.17.0.pom",
@@ -438,14 +446,14 @@
       "hash": "sha256-w9lEq1Kiy2/0VJ3O6wTUIajeYyo8yl3UVPq8f1KsMeI="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/jackson-base/2.22.2/jackson-base-2.22.2.pom",
-      "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-qMgpgr3NZOW3zIV1oEWeq1PVNagwnWlmJ0yTU241QjQ="
-    },
-    {
       "mvn-path": "com/fasterxml/jackson/jackson-base/2.22.3/jackson-base-2.22.3.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
       "hash": "sha256-GZH/NYhbOJ6ynCOuMYyOymZWKRUgW97qU8cipb0bO8s="
+    },
+    {
+      "mvn-path": "com/fasterxml/jackson/jackson-base/2.23.0/jackson-base-2.23.0.pom",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-Abf0gp2+xkKhvq1NVSzPl3fctQH5PzT29AAJL5vTZLQ="
     },
     {
       "mvn-path": "com/fasterxml/jackson/jackson-bom/2.17.0/jackson-bom-2.17.0.pom",
@@ -468,14 +476,14 @@
       "hash": "sha256-KLBsTl9RMwxPztKzvWGUGIz9I3Bo6hflkhORZFN3If8="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/jackson-bom/2.22.2/jackson-bom-2.22.2.pom",
-      "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-qTrVuEYvjVkgsShkepufI2NCtP1OcSh9qfcYf9hkLwI="
-    },
-    {
       "mvn-path": "com/fasterxml/jackson/jackson-bom/2.22.3/jackson-bom-2.22.3.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
       "hash": "sha256-j0mcaowBe7mHoac7kfcFwi/iTsJ3fnBVx6KpE/FLVEA="
+    },
+    {
+      "mvn-path": "com/fasterxml/jackson/jackson-bom/2.23.0/jackson-bom-2.23.0.pom",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-DHHjMEICoXQKNrhhFSqZ8kWUtmMnPfscbPrpYN6CNxE="
     },
     {
       "mvn-path": "com/fasterxml/jackson/jackson-parent/2.17/jackson-parent-2.17.pom",
@@ -503,9 +511,14 @@
       "hash": "sha256-fUWn77ad8ge+18xUuHoLsBLxCVLAlVcKJztJSF2g0Sk="
     },
     {
-      "mvn-path": "com/fasterxml/jackson/module/jackson-modules-java8/2.22.2/jackson-modules-java8-2.22.2.pom",
+      "mvn-path": "com/fasterxml/jackson/jackson-parent/2.23/jackson-parent-2.23.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-8MTDNUsMjwjzNULtPmumwnGxs8DqrKhxA3b+VJmGWjY="
+      "hash": "sha256-12qOobhKB+w4ytmn8ECYRTXlzalseBQ8S1cqGB59iGI="
+    },
+    {
+      "mvn-path": "com/fasterxml/jackson/module/jackson-modules-java8/2.22.3/jackson-modules-java8-2.22.3.pom",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-GaouH6SlQb0ggV8RD4DpIyvD3uh9JJK7BOVs38Tyi7Y="
     },
     {
       "mvn-path": "com/fasterxml/oss-parent/58/oss-parent-58.pom",
@@ -533,34 +546,39 @@
       "hash": "sha256-kga33Wf7E4A2V2w9/KlHoqjz4sTS2cHy0d6lGbOk2uE="
     },
     {
-      "mvn-path": "com/github/ben-manes/caffeine/caffeine/3.3.0/caffeine-3.3.0.jar",
+      "mvn-path": "com/fasterxml/oss-parent/81/oss-parent-81.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-XQFa3GVRkcj5oVLEzIcRcKBNKAQO0oHQ50reh9auiv8="
+      "hash": "sha256-YNFGzFQ+qW499utURSc2XXqeb7ockzBxksGcjr1Gsac="
     },
     {
-      "mvn-path": "com/github/ben-manes/caffeine/caffeine/3.3.0/caffeine-3.3.0.pom",
+      "mvn-path": "com/github/ben-manes/caffeine/caffeine/3.3.1/caffeine-3.3.1.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-AAle3OXU+PQaf9KMVEMtUgxKtEkUpWesx5ZGAyVL7ks="
+      "hash": "sha256-H5FtBSo/jAwQlR80PwQ/F2/y08L544DhXwvmc8XmfEg="
     },
     {
-      "mvn-path": "com/github/luben/zstd-jni/1.5.7-21/zstd-jni-1.5.7-21.jar",
+      "mvn-path": "com/github/ben-manes/caffeine/caffeine/3.3.1/caffeine-3.3.1.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-76jG+y/EJV1wNGvS6t7faKhgXXl8lsH402CW9LbcGvQ="
+      "hash": "sha256-tRHwy9KXGCZWE0ImjyX3pot4maOncgKjbJmOVeFm0+c="
     },
     {
-      "mvn-path": "com/github/luben/zstd-jni/1.5.7-21/zstd-jni-1.5.7-21.pom",
+      "mvn-path": "com/github/luben/zstd-jni/1.5.7-28/zstd-jni-1.5.7-28.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-alhQRnsWy2ava+VQe3qdD2jw+453D/X59a82zbCwScQ="
+      "hash": "sha256-lVBu4nfoMIUmWLZXE7cUJiphcRIcfkXwkwDrEJ9EoDg="
     },
     {
-      "mvn-path": "com/github/seancorfield/next.jdbc/1.3.1118/next.jdbc-1.3.1118.jar",
+      "mvn-path": "com/github/luben/zstd-jni/1.5.7-28/zstd-jni-1.5.7-28.pom",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-hj8w4NyKd7cEp9xr85GKCthUbwC1UVeIRhTxkBvQq+k="
+    },
+    {
+      "mvn-path": "com/github/seancorfield/next.jdbc/1.4.72/next.jdbc-1.4.72.jar",
       "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-OHViv6htwaWkAqBqBOjjs1P4JVDSltdV5efOTBJCdcQ="
+      "hash": "sha256-TOqSPB5+7xRxCYAg9ZCZtSiic/P1H4YT8IcP5unGnAY="
     },
     {
-      "mvn-path": "com/github/seancorfield/next.jdbc/1.3.1118/next.jdbc-1.3.1118.pom",
+      "mvn-path": "com/github/seancorfield/next.jdbc/1.4.72/next.jdbc-1.4.72.pom",
       "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-kjrKCtp4rAXY3eZXZQABApyEge1kyahbC7M/+1keEKs="
+      "hash": "sha256-F994iE2XaKa7D/uUYaVvnBCcJgeqvJHwWZQqIEQYfgA="
     },
     {
       "mvn-path": "com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom",
@@ -593,14 +611,14 @@
       "hash": "sha256-oVHfHi4LSGGNiwahgHSKKbOrs5sbI5b2och5pydIjG4="
     },
     {
-      "mvn-path": "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
+      "mvn-path": "com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-RmdySHfx03pokgLaGR4j76dlfGLu+TzNrEBuzP5c3Qo="
+      "hash": "sha256-JIIrJGotoyQAb8WhyUCx0s+c1xblMBVcOf6mldWrAcQ="
     },
     {
-      "mvn-path": "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.pom",
+      "mvn-path": "com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-caBoDSdzJLq0a+xLAPbxEcG3lKkx0NjNp5vLkkaYL5I="
+      "hash": "sha256-o8YaLdW8YFI0LOOmHlpvxUU5zBXmXbOs3J3jFx3R5YA="
     },
     {
       "mvn-path": "com/google/errorprone/error_prone_parent/2.41.0/error_prone_parent-2.41.0.pom",
@@ -608,9 +626,9 @@
       "hash": "sha256-xTg4jXYKXByY3PBvbtPP5fEaZRgn21y9LtgojHlcrUI="
     },
     {
-      "mvn-path": "com/google/errorprone/error_prone_parent/2.50.0/error_prone_parent-2.50.0.pom",
+      "mvn-path": "com/google/errorprone/error_prone_parent/2.52.0/error_prone_parent-2.52.0.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-q/RaAZ2xJbUP9VE07Cr5SuNRl2EDit8KYLm9e0uLYlQ="
+      "hash": "sha256-Z/C40bLQb/npq+S3R9W0n+REVV0kyXVcfS8Ml0B7JeM="
     },
     {
       "mvn-path": "com/google/flatbuffers/flatbuffers-java/24.3.25/flatbuffers-java-24.3.25.jar",
@@ -653,19 +671,19 @@
       "hash": "sha256-ciDt5hAmWW+8cg7kuTJG+i0U8ygFhTK1nvBT3jl8fYM="
     },
     {
-      "mvn-path": "com/google/guava/guava-parent/33.7.1-jre/guava-parent-33.7.1-jre.pom",
+      "mvn-path": "com/google/guava/guava-parent/33.8.0-jre/guava-parent-33.8.0-jre.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-QBXmFaVnR1XIjYES2LvXY+iv3lYb52xnkGme211WCPU="
+      "hash": "sha256-MbYUEg/yhY3YT97RGpa4wAy3WryL/N0UtlUQUOJ7zcE="
     },
     {
-      "mvn-path": "com/google/guava/guava/33.7.1-jre/guava-33.7.1-jre.jar",
+      "mvn-path": "com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-eW2OKKxk6DpHxMWTWo/sxGgmUKBLverXOO8PWjoObEY="
+      "hash": "sha256-l7eew/LApjE6DC31HOGr34kH5lMYA0Z7ge/Kr5mzUWE="
     },
     {
-      "mvn-path": "com/google/guava/guava/33.7.1-jre/guava-33.7.1-jre.pom",
+      "mvn-path": "com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-tbOA2yMtjZVkV/Ekpf+O00lY4HTc0gZRQEtSKYau/tw="
+      "hash": "sha256-kqKWco3I08Mhk/3rfwoedEOE8SNKtx0wZSP5ep0M1Rs="
     },
     {
       "mvn-path": "com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
@@ -748,14 +766,14 @@
       "hash": "sha256-L+Md1jCbD18ZW73EdJz8CvBl1h8Gz+GD39LyCSq4R7Y="
     },
     {
-      "mvn-path": "com/ladybugdb/lbug/0.21.2/lbug-0.21.2.jar",
+      "mvn-path": "com/ladybugdb/lbug/0.22.3/lbug-0.22.3.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-jU7R9WatfZ2wle8tLJhwK1dC97WyCnbDyTZfeGP0LOc="
+      "hash": "sha256-T4qSLMgdAxiovYzjN788/d5aaBY/rzu5N04ZKewJyiQ="
     },
     {
-      "mvn-path": "com/ladybugdb/lbug/0.21.2/lbug-0.21.2.pom",
+      "mvn-path": "com/ladybugdb/lbug/0.22.3/lbug-0.22.3.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-6rsK5es/ZZe8U+/20yYBDNErbVl8vbV1QM7NuMB1BVQ="
+      "hash": "sha256-xLBz0Be4+2+fBpqA5kxKVtRWHGLnSLB4gNzJzYgtL9A="
     },
     {
       "mvn-path": "com/lambdaworks/scrypt/1.4.0/scrypt-1.4.0.jar",
@@ -1193,14 +1211,14 @@
       "hash": "sha256-VF0YQFP/QNyiH/Iqtw6gGs1R9MNgZE5UudbaVHB1mas="
     },
     {
-      "mvn-path": "io/lettuce/lettuce-core/7.8.0.RELEASE/lettuce-core-7.8.0.RELEASE.jar",
+      "mvn-path": "io/lettuce/lettuce-core/7.9.0.RELEASE/lettuce-core-7.9.0.RELEASE.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-W5ufgL8E8gseswsPf2Pf0VAk9IQ9WllacObNW/v+eR4="
+      "hash": "sha256-0I+SXi9bEgem6zck0Hyq95VDuMhof0p0EwR8zDl7UjA="
     },
     {
-      "mvn-path": "io/lettuce/lettuce-core/7.8.0.RELEASE/lettuce-core-7.8.0.RELEASE.pom",
+      "mvn-path": "io/lettuce/lettuce-core/7.9.0.RELEASE/lettuce-core-7.9.0.RELEASE.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-T0tBIWFUl1JeGCA4uXcrM/CPDG82I8sxe9f8yi6R0qY="
+      "hash": "sha256-JQOCjMs8AmQ9FWtQ9fvEjbgbSf0Na49UJk2ETlSmNgA="
     },
     {
       "mvn-path": "io/methvin/directory-watcher/0.17.3/directory-watcher-0.17.3.jar",
@@ -1248,9 +1266,9 @@
       "hash": "sha256-MDbvAo7piPX9sMsxq/FHKdPYvZXkPyoL0k2LiaEYEwI="
     },
     {
-      "mvn-path": "io/netty/netty-bom/4.2.17.Final/netty-bom-4.2.17.Final.pom",
+      "mvn-path": "io/netty/netty-bom/4.2.19.Final/netty-bom-4.2.19.Final.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-CVGqNb3L9tvIevdaZ+mvQ8AWh+1XH3fC6RlUF8Ov6Wk="
+      "hash": "sha256-eM1BXc/c1VDXgcZMmgO3Psc9w0ymX7nlZ7a4Tk3+QaM="
     },
     {
       "mvn-path": "io/netty/netty-bom/4.2.9.Final/netty-bom-4.2.9.Final.pom",
@@ -1778,14 +1796,14 @@
       "hash": "sha256-4SeT+NhAXB4o/WBM9oPJq8qFYDFURL2UHKutDhM83d8="
     },
     {
-      "mvn-path": "markdown-clj/markdown-clj/1.12.10/markdown-clj-1.12.10.jar",
+      "mvn-path": "markdown-clj/markdown-clj/1.12.14/markdown-clj-1.12.14.jar",
       "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-8PdbWlR/isHhab3xsCDXFqJdqAvCUjgY1FGi1yS9jS0="
+      "hash": "sha256-wU7sobynXXo1KItDqpfvkwRHX0F75zinbKkqlMeyVfU="
     },
     {
-      "mvn-path": "markdown-clj/markdown-clj/1.12.10/markdown-clj-1.12.10.pom",
+      "mvn-path": "markdown-clj/markdown-clj/1.12.14/markdown-clj-1.12.14.pom",
       "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-rKsk5V+10nAmPkvPeACsVZb32sJOLKzIzra5So8l7I4="
+      "hash": "sha256-6tiHi8Ivvd3vap3QL3G+/Efep4TWJvyE9b9mkuyI0Qs="
     },
     {
       "mvn-path": "me/flowthing/pp/2026-03-01.107/pp-2026-03-01.107.jar",
@@ -1808,14 +1826,19 @@
       "hash": "sha256-sAogZY/OzCvRNBAx85T1LWjFP7SAxEVBNMyqwgTqWTE="
     },
     {
-      "mvn-path": "metosin/jsonista/1.0.1/jsonista-1.0.1.jar",
-      "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-472P8Qk+FFIKYLgf9zzbNUXN7ADJLHGfNaUAk+wyJQI="
-    },
-    {
       "mvn-path": "metosin/jsonista/1.0.1/jsonista-1.0.1.pom",
       "mvn-repo": "https://repo.clojars.org/",
       "hash": "sha256-5W3SXIZdq2G54quDM+O28jK+UwZuV20LED/Tk+Dhtf0="
+    },
+    {
+      "mvn-path": "metosin/jsonista/1.0.2/jsonista-1.0.2.jar",
+      "mvn-repo": "https://repo.clojars.org/",
+      "hash": "sha256-Eljqiq/O0cSZCuEJsj/UTQ06rZWFx8xXcaUd4vyJ6/U="
+    },
+    {
+      "mvn-path": "metosin/jsonista/1.0.2/jsonista-1.0.2.pom",
+      "mvn-repo": "https://repo.clojars.org/",
+      "hash": "sha256-TStY3yucQECkH4mAzdCHD4iO1s2xhzSOm3C09rllzGw="
     },
     {
       "mvn-path": "metosin/malli/0.20.1/malli-0.20.1.pom",
@@ -1823,14 +1846,14 @@
       "hash": "sha256-B+fEOtVMMuJa8MZjN10cdiwuZE/4Lbb9nCn6LYIaa8g="
     },
     {
-      "mvn-path": "metosin/malli/0.20.2/malli-0.20.2.jar",
+      "mvn-path": "metosin/malli/0.20.3/malli-0.20.3.jar",
       "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-jJ4mPaGq9Pzq4ImRj015q8K7DpPAxlKSrXvCCUaoEec="
+      "hash": "sha256-h6oGUdxRSnCGbCLRVqSWjCt2QBW9M29B6ycLOKuPW4E="
     },
     {
-      "mvn-path": "metosin/malli/0.20.2/malli-0.20.2.pom",
+      "mvn-path": "metosin/malli/0.20.3/malli-0.20.3.pom",
       "mvn-repo": "https://repo.clojars.org/",
-      "hash": "sha256-XHC/MUFSimX07av8Z7Dxs1+V63JFpVSlFRKN753ards="
+      "hash": "sha256-qClTqQeSJYy+wx6Cq+H+wtPXzMNvdrgYzLMtk7Fwbso="
     },
     {
       "mvn-path": "metosin/reitit-core/0.11.0/reitit-core-0.11.0.jar",
@@ -2633,6 +2656,16 @@
       "hash": "sha256-a4Xep1oJ8esIyMwYobMSCj/QSKY0N1ehtr6Xmrb5EM8="
     },
     {
+      "mvn-path": "org/clojure/clojure/1.12.7/clojure-1.12.7.jar",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-l90aZ52WxCYTO05LfTnuGtjEmtfvXF16r2kbVuavjwo="
+    },
+    {
+      "mvn-path": "org/clojure/clojure/1.12.7/clojure-1.12.7.pom",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-jAP2w60niAFaqC7BgrM96qyvQzcHkea1DlujhMMatys="
+    },
+    {
       "mvn-path": "org/clojure/clojurescript/1.12.145/clojurescript-1.12.145.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
       "hash": "sha256-zIeVo/egI41Ke2lBO5acsS7YzLepmR6eBtEHdD+NVec="
@@ -3298,14 +3331,14 @@
       "hash": "sha256-LTi3e/R9whqz8O7NFI8kE/fflL3kjq/Qz5mePuGvJ0A="
     },
     {
-      "mvn-path": "org/jsoup/jsoup/1.23.2/jsoup-1.23.2.jar",
+      "mvn-path": "org/jsoup/jsoup/1.24.1/jsoup-1.24.1.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-6djIVoVmgEJ/CW0VbwKkFCiZhckwmY/LUZzlvjm0IAM="
+      "hash": "sha256-+ru0qvf7U0Cu0GE4JuzREEJ5mddl2OA2fO3eKVDXCXw="
     },
     {
-      "mvn-path": "org/jsoup/jsoup/1.23.2/jsoup-1.23.2.pom",
+      "mvn-path": "org/jsoup/jsoup/1.24.1/jsoup-1.24.1.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-P/KL6v1ITpw0XgdJ1pfSqjHyms5UtdTaToN15tj+GAI="
+      "hash": "sha256-OH8B4ariVaMP7K4bg3fsWKnjvcYACL/pNBNxAaTJUiU="
     },
     {
       "mvn-path": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
@@ -3463,14 +3496,14 @@
       "hash": "sha256-RGmYgibZw2hi+v/I2cWsrz5UK4TwYpafSFXyjHsBDNY="
     },
     {
-      "mvn-path": "org/postgresql/postgresql/42.7.13/postgresql-42.7.13.jar",
+      "mvn-path": "org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-bg5MwtjK6QIIT4orGHKLBzpv2dH4fJ2L/48pjBgYW5M="
+      "hash": "sha256-c5FFJzBaQMzlBLDT2QsjyvVlE2kS1geuiufFiVUSMyw="
     },
     {
-      "mvn-path": "org/postgresql/postgresql/42.7.13/postgresql-42.7.13.pom",
+      "mvn-path": "org/postgresql/postgresql/42.7.14/postgresql-42.7.14.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-OVdBfsruNCUhthMQ/cIb03/Li7o/dUfs6beP0DzVPyY="
+      "hash": "sha256-t+ZszzCIy6BNaOw3TaTpgWhvr+Qm5Mpp1tJ2QnF13GM="
     },
     {
       "mvn-path": "org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
@@ -3531,16 +3564,6 @@
       "mvn-path": "org/slf4j/jcl-over-slf4j/1.7.36/jcl-over-slf4j-1.7.36.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
       "hash": "sha256-vZYkPX1CGM18x9RcDjD6E0gKGk+R01bt19/pPx/7aOY="
-    },
-    {
-      "mvn-path": "org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar",
-      "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-0+9XXj5JeWeNwBvx3M5RAhSTtNEft/G+itmCh3wWocA="
-    },
-    {
-      "mvn-path": "org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom",
-      "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-+wRqnCKUN5KLsRwtJ8i113PriiXmDL0lPZhSEN7cJoQ="
     },
     {
       "mvn-path": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom",
@@ -3638,16 +3661,6 @@
       "hash": "sha256-5uGiImN0fokpANH1Aj4dDf6LFtZe/shy8gV3oGl+01c="
     },
     {
-      "mvn-path": "org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.jar",
-      "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-vLH1Hjb5QIZ+gzQvnvv1lorESmvvTTl7tK97F7Rc0vs="
-    },
-    {
-      "mvn-path": "org/xerial/sqlite-jdbc/3.53.4.0/sqlite-jdbc-3.53.4.0.pom",
-      "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-/1iFVroGqmilaAYvLLnSQ93h9jHq/SAQz+8jyrBqerk="
-    },
-    {
       "mvn-path": "org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
       "hash": "sha256-Y6dv5mtlI2C9TCwQfm8CWNqn1LtJIAi6jCb80jD/kUY="
@@ -3703,14 +3716,14 @@
       "hash": "sha256-6rULcjyeeEkPWDy5n7HUa8KA/xH9X4Ujub7XamTq8CM="
     },
     {
-      "mvn-path": "redis/clients/authentication/redis-authx-core/0.1.1-beta2/redis-authx-core-0.1.1-beta2.jar",
+      "mvn-path": "redis/clients/authentication/redis-authx-core/0.2.0/redis-authx-core-0.2.0.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-zFbtsIs9+FYs3awQjcphkH0hzErQTeBen10bAQWDkK8="
+      "hash": "sha256-Z4dc/rn/noMlBFuayB1wnrYme0dcuCc/25E5VjRYBW0="
     },
     {
-      "mvn-path": "redis/clients/authentication/redis-authx-core/0.1.1-beta2/redis-authx-core-0.1.1-beta2.pom",
+      "mvn-path": "redis/clients/authentication/redis-authx-core/0.2.0/redis-authx-core-0.2.0.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-ts6SnYo8uaOsuaueqQioOyDvMVbVTdNYnxkkMir/+yU="
+      "hash": "sha256-EGy0H5HmfeswqxO5Jxv1RBcYnG/zpkW64G1qnveOF9g="
     },
     {
       "mvn-path": "rewrite-clj/rewrite-clj/1.1.48/rewrite-clj-1.1.48.jar",
@@ -3763,359 +3776,359 @@
       "hash": "sha256-SrxOK5ppxzvTc+gy0/AOWQZ4Q/+DUe/V7rsfOCTbnFE="
     },
     {
-      "mvn-path": "software/amazon/awssdk/annotations/2.55.11/annotations-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/annotations/2.59.4/annotations-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-sgBgyHvyBy33rCEeaJU33zUHOWcwWmX/SPIenmCFxt8="
+      "hash": "sha256-q4zgHZMD+c/xpB/nyu5i0g/HyIvo9SXkn7fv5a9ICmY="
     },
     {
-      "mvn-path": "software/amazon/awssdk/annotations/2.55.11/annotations-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/annotations/2.59.4/annotations-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-eX4f1KsoQUAY8gv4g8TGNfCG7oLVjIz5opXIIUJUSas="
+      "hash": "sha256-U7pWcvmYfmEZvkiZmIxENpmBQPIJnzdwe3iS9c0PXxQ="
     },
     {
-      "mvn-path": "software/amazon/awssdk/apache5-client/2.55.11/apache5-client-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/apache5-client/2.59.4/apache5-client-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-Z03OI1s+TnKKuI5bQ3jHk9cNDZtdZtwbi3zCj6qHLEE="
+      "hash": "sha256-WFKoflq0SBz/ahsVXjIJfSA57QxAYkqm/K/SJkT1TIU="
     },
     {
-      "mvn-path": "software/amazon/awssdk/apache5-client/2.55.11/apache5-client-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/apache5-client/2.59.4/apache5-client-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-IzFw24GZtup6T8Xlkt/ViDRHOg/YEDlXRS+hz0FKS2k="
+      "hash": "sha256-6jaj++/duU16I5FCCKXMdFkKhKZ/Dw+d0np+Oum9THQ="
     },
     {
-      "mvn-path": "software/amazon/awssdk/arns/2.55.11/arns-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/arns/2.59.4/arns-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-4jAd61z27VJtOyTIXeU/E/62QYQlRfsswk4PiBwaCP8="
+      "hash": "sha256-3mqPFydbnG22/JEFNI+CYmNt+Bq34ODIG/fxe/k0pWA="
     },
     {
-      "mvn-path": "software/amazon/awssdk/arns/2.55.11/arns-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/arns/2.59.4/arns-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-DZr6lIW+DmTNvBoFC72Zd0vJ1PaE30Au055u09zM1aQ="
+      "hash": "sha256-B5L7Y0QD00HfWTpEjWJwqxFJylPu6oTTBV+upx3liog="
     },
     {
-      "mvn-path": "software/amazon/awssdk/auth/2.55.11/auth-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/auth/2.59.4/auth-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-1r/v/+1VoRJbmJgqYhLTR9FDE0kedZuGmukcBbTD5eE="
+      "hash": "sha256-HdoodiXRieYDotAwllcFa6ibKJiCzQxazitmmiquBBI="
     },
     {
-      "mvn-path": "software/amazon/awssdk/auth/2.55.11/auth-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/auth/2.59.4/auth-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-pOgIbAG4H9MGxJSYVuWJTXSKY4Mfg331r4vYg0jlurw="
+      "hash": "sha256-AKgOS3/xZk+ZyLW2gh/kV7XqTZ4w8q3RTHRNd4IY9y8="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-core/2.55.11/aws-core-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/aws-core/2.59.4/aws-core-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-iv6zESnVhhEjhSqe4ap0czgY0bfBb3Oc19LdT7JpMOA="
+      "hash": "sha256-gJQOgnzvi/GZkuDt/UXlPUe0oa9/IS7EIHzsBE5CfaQ="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-core/2.55.11/aws-core-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/aws-core/2.59.4/aws-core-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-ne2BH9u3hsJ/lNiKwSsZeHNrS1Ug9dtWfYmLgCgUnMc="
+      "hash": "sha256-LrzzUmbmmLY3KMxNJI8fKE66pyQDcGI/k+i2NW3Lumc="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-query-protocol/2.55.11/aws-query-protocol-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/aws-query-protocol/2.59.4/aws-query-protocol-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-PJSl3D3nfC8crCgtclu890pjX548YA9VY5U8nT7qcjI="
+      "hash": "sha256-ZQ9Oj5bCZPYtddSZfyULKm8IQX0OCjzdX6y/BMdgbW4="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-query-protocol/2.55.11/aws-query-protocol-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/aws-query-protocol/2.59.4/aws-query-protocol-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-d72m1zof8cUQVQ38bNT9dGvMnyaq/7wsS0HLGFdXmIg="
+      "hash": "sha256-RoSCgdx4uQ8eWmmo83Mcz3AwD07E0WxdVhtHagp0pdk="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-sdk-java-pom/2.55.11/aws-sdk-java-pom-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/aws-sdk-java-pom/2.59.4/aws-sdk-java-pom-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-/DBf3k9oRNIqHzN0vC4oFimRqTt8i4j6Pjdp4oYLU1U="
+      "hash": "sha256-Q24gLBJqJtFnOrDsb+PT443ELE4T+ZH0ytFm7s54mt4="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-xml-protocol/2.55.11/aws-xml-protocol-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/aws-xml-protocol/2.59.4/aws-xml-protocol-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-uX4Sp1irqa6+Nxip8UC/rCFp9EgRi5nrLpnB93yS0Fw="
+      "hash": "sha256-E80sSBNb3ntGOIfy6gEToSSrixsR/2oXGTJdEnx8Xlc="
     },
     {
-      "mvn-path": "software/amazon/awssdk/aws-xml-protocol/2.55.11/aws-xml-protocol-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/aws-xml-protocol/2.59.4/aws-xml-protocol-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-Se1FDSpP52sLMwEbEVVNYj7sRaRAjAXLS80+8zV24Rs="
+      "hash": "sha256-+Xj9iIv3Ts+U3dtpTWeukDn0IRRloZ5wgKXUv4VSh1s="
     },
     {
-      "mvn-path": "software/amazon/awssdk/bom-internal/2.55.11/bom-internal-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/bom-internal/2.59.4/bom-internal-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-ENA5BCDuqPZoaEIbZKJZ4Ez8Bog7X06OV7r5dFJ4Ebk="
+      "hash": "sha256-yhhFrI2f9Iqa0yuMnIkW/iDxzL5ZLxUsO8OHXjKYV6A="
     },
     {
-      "mvn-path": "software/amazon/awssdk/checksums-spi/2.55.11/checksums-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/checksums-spi/2.59.4/checksums-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-5WG2y6RppuKAGL2in1y6WFwi+sHG9Equpxa0/BAOp9A="
+      "hash": "sha256-H9ASxqqRNJt5coC+43xmBnhs95n03v4oZMS8AgvEGrk="
     },
     {
-      "mvn-path": "software/amazon/awssdk/checksums-spi/2.55.11/checksums-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/checksums-spi/2.59.4/checksums-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-y2zvCQhXoHj55MC90su3BxD2+X6hJlHDLe5cLkdxZ6A="
+      "hash": "sha256-Xo0snZCNzb96BWfi6zhN/pcAJ4rb/SKsQ1Yxfe/OhSY="
     },
     {
-      "mvn-path": "software/amazon/awssdk/checksums/2.55.11/checksums-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/checksums/2.59.4/checksums-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-6cg7VU1m/A0OXIUsvR4PuD1DWsS47p+XLJrreosFiDY="
+      "hash": "sha256-VUV37XOY2WC+1Ah5lmlgPor3REdaAYMhNKgnTGYbOt8="
     },
     {
-      "mvn-path": "software/amazon/awssdk/checksums/2.55.11/checksums-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/checksums/2.59.4/checksums-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-lpzfDDO2O3aT0UdAw/xSopZVdhRzVGs+XXZgo8CNsA0="
+      "hash": "sha256-k9xcOdlV6w2pXT29iix8/PL3HOAsx6uBcaMRixPmovg="
     },
     {
-      "mvn-path": "software/amazon/awssdk/core/2.55.11/core-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/core/2.59.4/core-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-X8OxBbkyUR3NNLoyIlz51WqZoysKTtK5K5tuvDSuMdc="
+      "hash": "sha256-2GDZMhnR46T5LmdWe3Oug1+LsYzEDuXC5dWZtQ38Lco="
     },
     {
-      "mvn-path": "software/amazon/awssdk/crt-core/2.55.11/crt-core-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/crt-core/2.59.4/crt-core-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-fC0OHDZ3/aM8CHMDhT6ehzPaJgea5JwWop7RvgB17IU="
+      "hash": "sha256-bG6ZY85B5BsfEy6DJb2qLGDqkxEq29fJOM84sZe/fJQ="
     },
     {
-      "mvn-path": "software/amazon/awssdk/crt-core/2.55.11/crt-core-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/crt-core/2.59.4/crt-core-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-a5mM2KAzz7xMkcPsKMabE3OwqIRsRppQFiCOdaDsMd4="
+      "hash": "sha256-GSYX/ZOLD/KPk/Z0vGMNAifoKxD8NRxaOOigy6tHlmc="
     },
     {
-      "mvn-path": "software/amazon/awssdk/endpoints-spi/2.55.11/endpoints-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/endpoints-spi/2.59.4/endpoints-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-HtqsBR5KJA3gW9AfEO+uL/UoCyWwdO5NIuFi/FIE0X4="
+      "hash": "sha256-vUNhmQy/edKbQ15nBCOW6TaC2frKfKJBSbE8CdCnFKs="
     },
     {
-      "mvn-path": "software/amazon/awssdk/endpoints-spi/2.55.11/endpoints-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/endpoints-spi/2.59.4/endpoints-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-Mi+ktFDf27dNmRDk87/RwbHTVVfwsEcOuGVhg+NtSGo="
+      "hash": "sha256-Ftt4mQw0IJNN1r7v8ucvNzI5jC/yh6x8l/FFD/HpDR0="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth-aws-eventstream/2.55.11/http-auth-aws-eventstream-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/eventstream/2.59.4/eventstream-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-2RSKipypb5u9gRS9xGvmcSbBVlCf7dH/HCMMXpRN25k="
+      "hash": "sha256-8L9yY8+1bTqeiKJfu6PaCgmxothfgccqmOzOuVJRjjc="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth-aws-eventstream/2.55.11/http-auth-aws-eventstream-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/eventstream/2.59.4/eventstream-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-bYoOOt3dmoFb29okt6oR+Hh3cEM13uHfQlkT1eUTxvA="
+      "hash": "sha256-zSdZweTTFwZ3NnJVflfJHfthuu3BIJeMIQRZIyzFz3k="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth-aws/2.55.11/http-auth-aws-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/http-auth-aws-eventstream/2.59.4/http-auth-aws-eventstream-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-U+OlAyBfjQtgVxMmMzC6ugudIk2hV1+3A386DrHQBgk="
+      "hash": "sha256-XU9YowCeyMRO8WKlOBbyTkf4VA59eOi6mwj0G8eaqWM="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth-aws/2.55.11/http-auth-aws-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/http-auth-aws-eventstream/2.59.4/http-auth-aws-eventstream-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-ZRcN3HSlWj5psc4uC4/ud6rHe6qi+Uig4MX6V1bPyEQ="
+      "hash": "sha256-z1NaagQUBBBJbRTvtfEDvRvsSqV034r9gNFm1D34MpE="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth-spi/2.55.11/http-auth-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/http-auth-aws/2.59.4/http-auth-aws-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-GLX3T0Pk7tBAoSrRJ0ghhdhXkqh/kUDeI2A7NNw8Krw="
+      "hash": "sha256-zGPr2nnbiNBZes/gUnd9fJknZnYMDwkwIztpoQk0fYQ="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth-spi/2.55.11/http-auth-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/http-auth-aws/2.59.4/http-auth-aws-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-ozpCEG+Rhri4KidX6oNYOtcrdCz+UVo0p3fznGUQuE0="
+      "hash": "sha256-jLp6GZThQ/FYdFVZ7VKWylpTm3yZ76KZpya5KoNmb8Q="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth/2.55.11/http-auth-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/http-auth-spi/2.59.4/http-auth-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-6W+yb2cM0aW0uPJQzh5P6iPxcxpWhUDLAckPQ0f6lxs="
+      "hash": "sha256-rfHjsf//1mYq6GsDGz00TBPWQCqeHgEfVs1DbmF737M="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-auth/2.55.11/http-auth-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/http-auth-spi/2.59.4/http-auth-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-1PBGQxRUPtg/GCPRJvWLYGGZ3fSOZcELO45opdG++gI="
+      "hash": "sha256-DigLQZovwBKjzX6V6L9nHPLP+VOMFi9oZKAYUViPbSU="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-client-spi/2.55.11/http-client-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/http-auth/2.59.4/http-auth-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-oRVVIIh0mtpLA2EQrGG+KIvLSl/FvSht11GQ3CVFh3k="
+      "hash": "sha256-fKENKi/Raw1yXZAbdAsgVfZlUKl5OxXpl1RPOo+AHrM="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-client-spi/2.55.11/http-client-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/http-auth/2.59.4/http-auth-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-Hi3LZ4U+U4Znn3u805nvuhriYChZPqhAxWh3/NpZJL4="
+      "hash": "sha256-kB5pM/N5IyYEIC4qgkz0E/CY5ZkEyzx75pj4tZ38ZNI="
     },
     {
-      "mvn-path": "software/amazon/awssdk/http-clients/2.55.11/http-clients-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/http-client-spi/2.59.4/http-client-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-WNnxmn1Z0loDjbY07cDQ7ajAjd2QM6P/cl0G2jmVqsc="
+      "hash": "sha256-0adpLFN0gRokY1l33yOX9pQ8JZ0fqVfCVv67roDV66w="
     },
     {
-      "mvn-path": "software/amazon/awssdk/identity-spi/2.55.11/identity-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/http-client-spi/2.59.4/http-client-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-mzOQ1tL8W45tmkzwfFSbmZmVmMP/1/dUuDk67U3Tj/8="
+      "hash": "sha256-Pj1Gw1EBC/5uHuZoSD/GB0ocjvpYR4OeY9N3XOOK+Rg="
     },
     {
-      "mvn-path": "software/amazon/awssdk/identity-spi/2.55.11/identity-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/http-clients/2.59.4/http-clients-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-OxvlXA1NTg7LGiQJDF9DDZ8uJ02+g1a72cji/1lCGZw="
+      "hash": "sha256-ZJUwz4+FmFq4y0WyJsFoDLbR8/ZXoK+VHsh5Rli+r18="
     },
     {
-      "mvn-path": "software/amazon/awssdk/json-utils/2.55.11/json-utils-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/identity-spi/2.59.4/identity-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-lIvHkYyyXKwYW4Ykimg1BKJamxvNQpzc22Vr8xL51QE="
+      "hash": "sha256-g5mW1tLxnYFCqKRag+svdjdDjgOb1bDCw+4jjkLAKOg="
     },
     {
-      "mvn-path": "software/amazon/awssdk/json-utils/2.55.11/json-utils-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/identity-spi/2.59.4/identity-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-wlPJKq6WlvaYaz8jOqg3w/Pv3B0aWR50OPjlBNuIx3s="
+      "hash": "sha256-X1+jpV5tTr0ACLc9Ttl3nOe8v/MhWdR1J+jKueNY52c="
     },
     {
-      "mvn-path": "software/amazon/awssdk/metrics-spi/2.55.11/metrics-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/json-utils/2.59.4/json-utils-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-iSy7MsiL85N0tAH9bxytRrh/C+BdK0qyvSQLq/yYTY8="
+      "hash": "sha256-PqD6os7QEGGn8ILSQmm3sXdOcqO0Q8lCah7t04UPm5E="
     },
     {
-      "mvn-path": "software/amazon/awssdk/metrics-spi/2.55.11/metrics-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/json-utils/2.59.4/json-utils-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-qxTJSKoVf4FyxuaR38DcRjRmkCPs1oNiHyikVLeE7Kw="
+      "hash": "sha256-k8NSsOQ5WewDqAm2PISIovP9BIbwjo45OydQg/edWUE="
     },
     {
-      "mvn-path": "software/amazon/awssdk/netty-nio-client/2.55.11/netty-nio-client-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/metrics-spi/2.59.4/metrics-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-N5SOwSHPKOcJxjacmnssNXdFGVTBPx8bZQcrgG9ueEI="
+      "hash": "sha256-kAUBXMH0ehI+WSYWOAQIDRF707qNWg/o3EbWfWNYGy0="
     },
     {
-      "mvn-path": "software/amazon/awssdk/netty-nio-client/2.55.11/netty-nio-client-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/metrics-spi/2.59.4/metrics-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-/7gGvqDMqmIwrAWkrEjsrTqp/ycdudRduVZkE4ZKZ0k="
+      "hash": "sha256-JPJ/hOAob2XrkQIch72o0YsiHCeveCGAk9WCLXPjtKg="
     },
     {
-      "mvn-path": "software/amazon/awssdk/profiles/2.55.11/profiles-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/netty-nio-client/2.59.4/netty-nio-client-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-2zgIp8sZVQX0xl2xMUje7qiTsbdroO29FRr6+WyJazc="
+      "hash": "sha256-/p+nO1WKYeWp4uew/vN+rGP7sbZ1SPgOeJrcT3YDG+U="
     },
     {
-      "mvn-path": "software/amazon/awssdk/profiles/2.55.11/profiles-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/netty-nio-client/2.59.4/netty-nio-client-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-er16ydw+mOus3onTap87/5KPGZBVi/M5q54DHA21e08="
+      "hash": "sha256-g6lXhgrok38RNytSVy5qO35DyGmsl3GzWirZvpTsu84="
     },
     {
-      "mvn-path": "software/amazon/awssdk/protocol-core/2.55.11/protocol-core-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/profiles/2.59.4/profiles-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-76Iukuy0L4mh9Q7aV2kgGZeaX4mXaL5A8Beb+C14KcE="
+      "hash": "sha256-7r53VKIDggqaFjUfwDQJIkxDn2Ilg89tHof3tJ0LsbE="
     },
     {
-      "mvn-path": "software/amazon/awssdk/protocol-core/2.55.11/protocol-core-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/profiles/2.59.4/profiles-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-xGkt6L2PtRK8EIgaMpXlSyMq01vUfv38FNM63tx9JNc="
+      "hash": "sha256-bcPNo7Cs40HNLNM32ADynFtQqUbu5iGtQeRiSU7v0gA="
     },
     {
-      "mvn-path": "software/amazon/awssdk/protocols/2.55.11/protocols-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/protocol-core/2.59.4/protocol-core-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-KeKVvC6Dr4L+OKzID4+zUC1gpOvAqliMwQ9hm2IUGQs="
+      "hash": "sha256-jMD96azJO+e6d2LXJn2oMeXFhI0sUCSntK2criGy71E="
     },
     {
-      "mvn-path": "software/amazon/awssdk/regions/2.55.11/regions-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/protocol-core/2.59.4/protocol-core-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-1vbLSL7iSs/bb8q+ZJgvQGzxzXJtC3OblSciaFbrp10="
+      "hash": "sha256-h8bVYmHLYOASNb+J1YJjPrxZ60z59SKrnjPhpPWMIAc="
     },
     {
-      "mvn-path": "software/amazon/awssdk/regions/2.55.11/regions-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/protocols/2.59.4/protocols-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-a8dQaL02/C1WmCxC4PsNnvY1iPwBK68Gsqdm6XA6pVw="
+      "hash": "sha256-eGRXFl9tivkUVQYJVXRQqFj+dfHag22SEOX22wiGHjM="
     },
     {
-      "mvn-path": "software/amazon/awssdk/retries-spi/2.55.11/retries-spi-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/regions/2.59.4/regions-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-WcWKEvwpLUOtIMAgGEwrdJ+1x97fjKgGKFTVq9urVzk="
+      "hash": "sha256-ZCNS/sHPwXDpGLHklw1MFCUUqTD+x4YEZuADYseNgAA="
     },
     {
-      "mvn-path": "software/amazon/awssdk/retries-spi/2.55.11/retries-spi-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/regions/2.59.4/regions-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-msVayJ3D28NXICtgk+BUaclqHhqXpNORpm6qpSBgymg="
+      "hash": "sha256-S3D/s+mTN6477YoRPelGwEQ129oR9LvvvwJu6i7OzIc="
     },
     {
-      "mvn-path": "software/amazon/awssdk/retries/2.55.11/retries-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/retries-spi/2.59.4/retries-spi-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-sAbI982Wcj3k5CP9PebPu5ZWV7CPYSt02z/y0oeQfUU="
+      "hash": "sha256-/B1Ru6wYDavMpOSpSuTGzy6yo4bAwJCNUMPOkcOhZwY="
     },
     {
-      "mvn-path": "software/amazon/awssdk/retries/2.55.11/retries-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/retries-spi/2.59.4/retries-spi-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-oPjTSn7JOo5EwNLzZ9fkY/yjxOBlj3Pu6LuBCR5DZII="
+      "hash": "sha256-8cbguiS6Q4yzRPKlGyUnhUzVAOFBxKMLvpq7K89ROhI="
     },
     {
-      "mvn-path": "software/amazon/awssdk/s3/2.55.11/s3-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/retries/2.59.4/retries-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-o5tomMcwobUGwSXB8opNQhAuVUT+CMJocf4+HTZ4cIg="
+      "hash": "sha256-4fSwnWiELgA/+yZ49i1/fVjaS8uttoVZ7GJoz3Ysc8M="
     },
     {
-      "mvn-path": "software/amazon/awssdk/s3/2.55.11/s3-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/retries/2.59.4/retries-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-u6joOQFu4jjrG7gijLazxYXKbRHclLmYFpxflk9c0SA="
+      "hash": "sha256-6UIycCtfV8agGpXn4Mbuilit3UYXQIxQCPxQkbcWdsM="
     },
     {
-      "mvn-path": "software/amazon/awssdk/sdk-core/2.55.11/sdk-core-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/s3/2.59.4/s3-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-UYtQc3u0itNk2jGgqQ5F7I5FGQk6Z4tqHTbupqk+ZQw="
+      "hash": "sha256-RjtsVb111Eo26oaegIYa8+qNLHgm8NvB4SuewLhfTMU="
     },
     {
-      "mvn-path": "software/amazon/awssdk/sdk-core/2.55.11/sdk-core-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/s3/2.59.4/s3-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-L2C/dpZhPy5trSEjwkg95dTxv2DSTh2KchbyCoEJq+o="
+      "hash": "sha256-wZblxcjwvssdkAWkFH+n4d4ejpt2j3dz4IN2DnPPqcU="
     },
     {
-      "mvn-path": "software/amazon/awssdk/services/2.55.11/services-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/sdk-core/2.59.4/sdk-core-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-OhPb35yuGZGnE+2MYAXU94VsGAe8V6kewQT2zUYg82g="
+      "hash": "sha256-XKGuL62NMAT10Mzoey/8J3ZfjbJ0ofbYxYBUNq+EcwE="
     },
     {
-      "mvn-path": "software/amazon/awssdk/sts/2.55.11/sts-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/sdk-core/2.59.4/sdk-core-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-BwN3CmtEGNmcNJgYbiO+2c4ibvU/2OOhpMYNboIumUw="
+      "hash": "sha256-l1a1seAJ92/3M7LNpuHs1/PiZZpd+LIY9eQdJTehIu4="
     },
     {
-      "mvn-path": "software/amazon/awssdk/sts/2.55.11/sts-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/services/2.59.4/services-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-oSoeBxk08sl+nYcV7PABhbRfBUM0iSKNMO+LKGXT/bM="
+      "hash": "sha256-GSsSuDrCHzBdq+pOjatOnpm79c7eJHNiiqmoqaVMU4c="
     },
     {
-      "mvn-path": "software/amazon/awssdk/third-party-jackson-core/2.55.11/third-party-jackson-core-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/sts/2.59.4/sts-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-QWvOA/B7TaIwFU7qmo81RT14iOuFDYLkow8L9YfYfEc="
+      "hash": "sha256-a36Aa+bNXOy2Tc9xM0GuJjCnzNMRVvZn69fyR7xWy/s="
     },
     {
-      "mvn-path": "software/amazon/awssdk/third-party-jackson-core/2.55.11/third-party-jackson-core-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/sts/2.59.4/sts-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-wnn3HXYFGO9V/93ZALs0Do/ZftBFU3vFzRFWcRZTMPE="
+      "hash": "sha256-Ogo15WKWghotYp/1BJBDphh3OOW9O7WjfBOejP2a/yI="
     },
     {
-      "mvn-path": "software/amazon/awssdk/third-party/2.55.11/third-party-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/third-party-jackson-core/2.59.4/third-party-jackson-core-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-XBDuJOhMHI0flDijmkxQfFeYEJYYv7d8aR5pgFX2jqc="
+      "hash": "sha256-qX9ROX4PlJHvx5SpmI2hDDtIydWcNZCs2TJOKvKva80="
     },
     {
-      "mvn-path": "software/amazon/awssdk/utils-lite/2.55.11/utils-lite-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/third-party-jackson-core/2.59.4/third-party-jackson-core-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-xzJzwitR3B7/rv4hwZegPdOIIYF8Ia+4bvno4CD+WfA="
+      "hash": "sha256-j/naY946nHmhVFgIk9ngf3JzZsc9z+HBY0hSVdtXrW8="
     },
     {
-      "mvn-path": "software/amazon/awssdk/utils-lite/2.55.11/utils-lite-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/third-party/2.59.4/third-party-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-m20u3QJeI077aAYV9o8+OxUJgzm5ce8TJs1O6aZC/2s="
+      "hash": "sha256-Nu8jU5GDYXUrRIEh2CEqcpZaF7BkOFjgqqMhRbBuT/4="
     },
     {
-      "mvn-path": "software/amazon/awssdk/utils/2.55.11/utils-2.55.11.jar",
+      "mvn-path": "software/amazon/awssdk/utils-lite/2.59.4/utils-lite-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-9EccQQ7getrM7COm/MUZorDScubJPJ8Nv0Y5CbS/fF4="
+      "hash": "sha256-ydIkCoX92VjdklYYKSEHrRs0gJN5CR9eQHQHeUOAE78="
     },
     {
-      "mvn-path": "software/amazon/awssdk/utils/2.55.11/utils-2.55.11.pom",
+      "mvn-path": "software/amazon/awssdk/utils-lite/2.59.4/utils-lite-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-QkKOvnu62goHLAXFSuiJgtIrSAZEyGjGz7PKlHdnAW4="
+      "hash": "sha256-GdkrwRRUOJ5/tifWqb/tnz24P3S7F2PbPAaTpBGBY5w="
     },
     {
-      "mvn-path": "software/amazon/eventstream/eventstream/1.0.1/eventstream-1.0.1.jar",
+      "mvn-path": "software/amazon/awssdk/utils/2.59.4/utils-2.59.4.jar",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-DDfY5pYRfwLDAhkbgRCw0Osg+kEvzjTDomnsc8Fs6CI="
+      "hash": "sha256-3Z9foF0O82yAS4vBnXBeXw8kHtNvTfOkmBD4e7lTU8A="
     },
     {
-      "mvn-path": "software/amazon/eventstream/eventstream/1.0.1/eventstream-1.0.1.pom",
+      "mvn-path": "software/amazon/awssdk/utils/2.59.4/utils-2.59.4.pom",
       "mvn-repo": "https://repo1.maven.org/maven2/",
-      "hash": "sha256-+UYMt5Sgp69oJ377V2lWno5mUVJQJ2w35ip+i9SyV8w="
+      "hash": "sha256-GmcWdLX+KNodK5W2e74PrxpdflqqKu5PKAcKLn6eawg="
     },
     {
       "mvn-path": "thheller/shadow-client/1.4.0/shadow-client-1.4.0.jar",
@@ -4176,6 +4189,16 @@
       "mvn-path": "weavejester/dependency/1.0.0/dependency-1.0.0.pom",
       "mvn-repo": "https://repo.clojars.org/",
       "hash": "sha256-5NIafyzna3LBsVI8OHFubwOWmDYklwz18sPRfLp9WzY="
+    },
+    {
+      "mvn-path": "org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-0+9XXj5JeWeNwBvx3M5RAhSTtNEft/G+itmCh3wWocA="
+    },
+    {
+      "mvn-path": "org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom",
+      "mvn-repo": "https://repo1.maven.org/maven2/",
+      "hash": "sha256-+wRqnCKUN5KLsRwtJ8i113PriiXmDL0lPZhSEN7cJoQ="
     }
   ]
 }

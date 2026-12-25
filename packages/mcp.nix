@@ -5,16 +5,14 @@
 # We materialize it offline with pnpm's `deploy` from the fetched store.
 {
   lib,
+  callPackage,
   penpot,
   version,
   subSrc,
   stdenv,
-  stdenvNoCC,
-  runCommand,
   makeWrapper,
   nodejs_24,
   pnpm_12,
-  fetchPnpmDeps,
   pnpmConfigHook,
 }:
 let
@@ -25,49 +23,23 @@ let
   # string still counts as unset for ${VAR:-…} — overrides must be
   # non-empty (e.g. a single space to run non-multi-user).
   penpotMcpArgs = "\${PENPOT_MCP_ARGS:---multi-user}";
-in
-let
-  # Only the mcp/ workspace is needed from the Penpot source tree.
+
   mcpSrc = subSrc penpot [ "mcp" ];
 
-  # Upstream adds a shared `storeDir: ../.pnpm-store` to the workspace's
-  # pnpm-workspace.yaml; our pnpm fetches are per-workspace fixed-output
-  # derivations, so strip the line before the fetch (postPatch strips the
-  # consumer copy).
-  # Named "source": stdenv's unpack of a directory source copies it to a
-  # dir named after `stripHash(src)`, and the fetch below relies on
-  # sourceRoot = "source/mcp" (matching the raw subSrc trees, which are
-  # also named "source" in the store).
-  mcpSrcP = runCommand "source" { } ''
-    mkdir "$out"
-    cp -r "${mcpSrc}"/. "$out"/
-    chmod -R u+w "$out"
-    find "$out" -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
-  '';
+  pnpmWorkspace = callPackage ./pnpm-workspace.nix { };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "penpot-mcp";
   inherit version;
 
-  src = mcpSrcP;
+  src = pnpmWorkspace.workspaceSrc mcpSrc;
   # The filtered source tree keeps the upstream `mcp/` directory;
   # the workspace (pnpm-lock.yaml, pnpm-workspace.yaml) lives there.
   sourceRoot = "source/mcp";
 
-  # Fixed-output fetch of the whole pnpm store.
-  pnpmDeps = fetchPnpmDeps {
-    pname = "penpot-mcp";
-    inherit (finalAttrs) src sourceRoot;
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-lnlJL9Yd7PsAKlTi/5xngWhmefMLsOf9C71FXzdbcT4=";
-  };
-
-  # The shared pnpm store config would redirect the offline install away
-  # from the fetched store.
-  postPatch = ''
-    find . -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
-  '';
+  pnpmDeps =
+    pnpmWorkspace.fetchWorkspaceDeps "penpot-mcp" "source/mcp" mcpSrc
+      "sha256-59qzEnQPrx4hc3tKfMXmABaOUC7fZ8kBNxWoSHqIK/Y=";
 
   nativeBuildInputs = [
     makeWrapper

@@ -5,22 +5,18 @@
 # Upstream builds this with a pnpm workspace + shadow-cljs and ships the
 # `target/` dir of exporter/scripts/build as the runtime bundle. This package
 # reproduces that bundle with everything materialized offline: node_modules
-# from a pre-fetched pnpm store and maven/git deps from the eval-time
-# clj-nix cache, and chromium comes
-# from nixpkgs instead of `playwright install`. The wasm renderer artifacts
-# (upstream `pnpm run build:wasm`) come from packages/render-wasm.nix's
-# export flavor.
+# from a pre-fetched pnpm store, maven/git deps from the eval-time clj-nix
+# cache, chromium from nixpkgs instead of `playwright install`, and the wasm
+# renderer artifacts from packages/render-wasm.nix's export flavor.
 {
   lib,
   stdenv,
-  runCommand,
   callPackage,
   penpot,
   version,
   subSrc,
   nodejs_24,
   pnpm_12,
-  fetchPnpmDeps,
   pnpmConfigHook,
   clojure,
   jdk25_headless,
@@ -64,37 +60,16 @@ let
   # the browsers dir below.
   exporterSrc = subSrc penpot [ "exporter" ];
 
-  # Same storeDir workaround as frontend.nix: upstream adds a shared
-  # `storeDir: ../.pnpm-store` to the workspace's pnpm-workspace.yaml, which
-  # breaks the per-workspace fixed-output fetch and the offline install;
-  # strip it in this pre-fetch source copy (and again in the consumer build's
-  # postPatch below). Named "source" so the dir-source unpack lands where
-  # sourceRoot expects it.
-  exporterSrcP = runCommand "source" { } ''
-    mkdir "$out"
-    cp -r "${exporterSrc}"/. "$out"/
-    chmod -R u+w "$out"
-    find "$out" -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
-  '';
-
-  pnpmDeps = fetchPnpmDeps {
-    pname = "penpot-exporter";
-    inherit version;
-    src = exporterSrcP;
-    sourceRoot = "source/exporter";
-    pnpm = pnpm_12;
-    fetcherVersion = 5;
-    hash = "sha256-T/PXF7ueYCRIy36uCuss94p2Fd3g5v3+5dNWSKV870M=";
-  };
+  pnpmWorkspace = callPackage ./pnpm-workspace.nix { };
+  pnpmDeps =
+    pnpmWorkspace.fetchWorkspaceDeps "penpot-exporter" "source/exporter" exporterSrc
+      "sha256-VMz/3T393BDu7OZKMO45dlLBIKBPSBKtSoyi5bgqA78=";
 
   # The exporter cljs build imports `src/app/wasm/shared.js` and the runtime
   # dynamically imports `resources/wasm/render-wasm.js`; both come from the
-  # wasm build's export flavor (what upstream's `pnpm run build:wasm`
-  # produces before the cljs build).
+  # wasm build's export flavor.
   renderWasmExport = renderWasm.passthru.export;
 
-  # Offline Clojure dependencies: eval-time cache from deps-lock.json
-  # (no fixed-output derivation) + fake-git shim + short-SHA expansion.
   cljOffline = callPackage ./clj-offline.nix { };
 
   magickPolicy = callPackage ./imagemagick-policy.nix { inherit penpot; };
@@ -116,11 +91,8 @@ let
 
   # Executable path layouts that playwright-core resolves below
   # $PLAYWRIGHT_BROWSERS_PATH (see its registry: EXECUTABLE_PATHS differ
-  # between linux-x64 and linux-arm64). NOTE: these paths are
-  # registry-version-dependent; re-verify against the vendored
-  # playwright-core when the lockfile bumps playwright.
-  # The headless-shell slot is served by the full chromium build (nixpkgs
-  # does not package the separate headless shell).
+  # between linux-x64 and linux-arm64); the install phase checks them
+  # against the vendored playwright-core at build time.
   chromeDir = if stdenv.hostPlatform.isx86_64 then "chrome-linux64" else "chrome-linux";
   headlessShellDir =
     if stdenv.hostPlatform.isx86_64 then "chrome-headless-shell-linux64" else "chrome-linux";
@@ -156,25 +128,18 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    # Offline clojure dependency caches for the shadow-cljs release build.
     # Runs at the source root so patch-git-sha sees exporter/deps.edn and
-    # common/deps.edn. The JVM resolves user.home from /etc/passwd rather
-    # than $HOME; force it so tools.deps resolves from the eval-time cache
-    # instead of attempting network downloads.
+    # common/deps.edn.
     ${cljOffline.setup}
 
     cd exporter
 
-    # Strip the shared pnpm storeDir so the offline install uses the
-    # fetched store (see the note on exporterSrcP).
     find .. -name pnpm-workspace.yaml -maxdepth 3 -exec sed -i '/^storeDir:/d' {} +
 
-    # Materialize node_modules offline from the pre-fetched pnpm store.
     pnpmConfigHook
 
-    # The cljs build imports `src/app/wasm/shared.js` (what upstream's
-    # `pnpm run build:wasm` produces before the shadow-cljs build); the
-    # runtime artifacts are installed into the bundle below.
+    # The cljs build statically imports the shared wasm glue; the runtime
+    # artifacts are installed into the bundle below.
     mkdir -p src/app/wasm
     install -m644 ${renderWasmExport}/shared.js src/app/wasm/shared.js
 
@@ -198,6 +163,8 @@ stdenv.mkDerivation (finalAttrs: {
     # $PLAYWRIGHT_BROWSERS_PATH/chromium-<rev>/... from its own
     # browsers.json, so derive the revision from the exporter's tree and
     # point both chromium flavors at the nixpkgs build.
+    # The headless-shell slot is served by the full chromium build (nixpkgs
+    # does not package the separate headless shell).
     pwRevision=$(node -p "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).browsers.find(b => b.name === 'chromium').revision" \
       node_modules/.pnpm/playwright-core@*/node_modules/playwright-core/browsers.json)
     browsers=$out/lib/penpot-exporter-browsers
@@ -206,6 +173,16 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $browsers/chromium_headless_shell-$pwRevision/${headlessShellDir}
     ln -s ${chromium}/bin/chromium \
       $browsers/chromium_headless_shell-$pwRevision/${headlessShellDir}/${headlessShellBin}
+
+    # Fail the build if playwright-core's registry does not resolve the
+    # materialized browser paths.
+    pwCoreDir=$(echo node_modules/.pnpm/playwright-core@*/node_modules/playwright-core)
+    PLAYWRIGHT_BROWSERS_PATH=$browsers node -e '
+      const fs = require("fs");
+      const pw = require(process.argv[1]);
+      const p = pw.chromium.executablePath();
+      if (!fs.existsSync(p)) { console.error(p + " does not exist"); process.exit(1); }
+    ' "$PWD/$pwCoreDir"
 
     mkdir -p $out/bin
     makeWrapper ${nodejs_24}/bin/node $out/bin/penpot-exporter \

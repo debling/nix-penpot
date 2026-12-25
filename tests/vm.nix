@@ -24,6 +24,11 @@
     ./penpot-config.nix
   ];
 
+  # The demo VM has outbound network (QEMU slirp), so it can pull the
+  # admin-console image from Docker Hub at boot; the headless test VM
+  # (tests/penpot-config.nix) can't and runs without it.
+  services.penpot.adminConsole.enable = true;
+
   networking.hostName = "penpot-vm";
 
   # Headless: serial console only.

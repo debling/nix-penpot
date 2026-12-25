@@ -115,16 +115,16 @@
     "penpot": {
       "flake": false,
       "locked": {
-        "lastModified": 1794335079,
-        "narHash": "sha256-7ogG3LwG2td9RvcB2DpTyzjrTF/Wg2soYX+pyCt7siY=",
+        "lastModified": 1796824247,
+        "narHash": "sha256-ZC6yitReQtY9hHHUfB6kX9HfnhNq+Gf83Ga+/LG/dmw=",
         "owner": "penpot",
         "repo": "penpot",
-        "rev": "5e5722dfe7f2f92c5b9a10d74ef7030bd641b2b7",
+        "rev": "4651a5962ffe83925d775d1b80af4e702e9fab81",
         "type": "github"
       },
       "original": {
         "owner": "penpot",
-        "ref": "2.19.1",
+        "ref": "2.20.0",
         "repo": "penpot",
         "type": "github"
       }
@@ -132,11 +132,11 @@
     "penpot-files": {
       "flake": false,
       "locked": {
-        "lastModified": 1791873278,
-        "narHash": "sha256-KrfH2lXbbC50kw4T6cPZssk1PcUqKzZ5qHQo0JbxbbE=",
+        "lastModified": 1798013160,
+        "narHash": "sha256-V8EP9Br3CBk9zqAhuj3Thi4zAvXQbPrSHxHqx/D9i28=",
         "owner": "penpot",
         "repo": "penpot-files",
-        "rev": "be9b1c33ff7546f2a5246b4c52a96f1183c2fe35",
+        "rev": "c8c9403c70f7b28c34e6a9db4c13143e6ea2d45f",
         "type": "github"
       },
       "original": {

@@ -37,35 +37,37 @@
   version,
 }:
 let
-  # Rust version pinned by upstream's devenv (1.91.0, released 2025-10-30).
-  rustVersion = "1.91.0";
-  rustDistDate = "2025-10-30";
+  # Rust version pinned by upstream's devenv (1.99.0, released 2026-10-01).
+  rustVersion = "1.99.0";
+  rustDistDate = "2026-10-01";
   wasmTarget = "wasm32-unknown-emscripten";
 
   # Only the two systems this flake targets are wired up; the official dist
   # tarballs are host-specific, hence the per-system hashes.
-  hostTriple =
+  rustDistTable =
     {
-      x86_64-linux = "x86_64-unknown-linux-gnu";
-      aarch64-linux = "aarch64-unknown-linux-gnu";
+      x86_64-linux = {
+        triple = "x86_64-unknown-linux-gnu";
+        hashes = {
+          rustc = "sha256-dxcboqA0X98qvE/t2lXW3geNrnpoUnwovox33MlgS9U=";
+          cargo = "sha256-12dJGNKAkwl2FM2XKLbKYNueowOPZA8L0emkGIx1aM4=";
+          hostStd = "sha256-Pljf8tC3IZa16k6QU24XTUAN6IVkpSaUaGuB4JEWmTM=";
+        };
+      };
+      aarch64-linux = {
+        triple = "aarch64-unknown-linux-gnu";
+        hashes = {
+          rustc = "sha256-icDxo6RN9jyV5dXyugk9ChLF9fV/hjX4p6DOUM+GYA4=";
+          cargo = "sha256-ETIp/MFswboASSOkzCdfvzKB2vqvi5cmn5wAGJ1Jf9Q=";
+          hostStd = "sha256-HPfi71jtHPpvGt6hjhVcvyVMGVHznl9eM3aHn1X9ZKQ=";
+        };
+      };
     }
     .${stdenv.hostPlatform.system}
       or (throw "penpot-render-wasm: unsupported system ${stdenv.hostPlatform.system}");
 
-  rustDistHashes =
-    {
-      x86_64-linux = {
-        rustc = "sha256-pxaejLYXSvL0VxdwM3A2PY3oLOVfbMuhhYkwRbk3CHQ=";
-        cargo = "sha256-cQPAP7ir6FsjMHAFqd/k8ByCaomUXYS5b6LQP9TS0Tg=";
-        hostStd = "sha256-ieZSCxbBK0NSZEApjS2g3LcHR8XMLQuOR9ObXamu70k=";
-      };
-      aarch64-linux = {
-        rustc = "sha256-8+o8lkt/O4hDN/LUEXZAMrvRci1/VVkqVHy7Ka/YfAM=";
-        cargo = "sha256-AD1wCCGcoNIlrR36MB98B5sSNJlDDuB4DIV4Lgh47v8=";
-        hostStd = "sha256-/yPcgfeW1k406GakT9C8rnJuNAFINTabj5OTpUQWfso=";
-      };
-    }
-    .${stdenv.hostPlatform.system};
+  hostTriple = rustDistTable.triple;
+  rustDistHashes = rustDistTable.hashes;
 
   rustDist =
     name: hash:
@@ -95,7 +97,7 @@ let
           --strip-components=2 -C $out "cargo-${rustVersion}-${hostTriple}/cargo"
         tar -xJf ${rustDist "rust-std-${rustVersion}-${hostTriple}" rustDistHashes.hostStd} \
           --strip-components=2 -C $out "rust-std-${rustVersion}-${hostTriple}/rust-std-${hostTriple}"
-        tar -xJf ${rustDist "rust-std-${rustVersion}-${wasmTarget}" "sha256-0oJ49jPVYxTJAE058YHy1vz7kdqXSTgOsp9Hzo+Bfk4="} \
+        tar -xJf ${rustDist "rust-std-${rustVersion}-${wasmTarget}" "sha256-b8rNcgXkkH0G7LUw6ZwTQitHiE3WSvLJLX8Jjoh4qk0="} \
           --strip-components=2 -C $out "rust-std-${rustVersion}-${wasmTarget}/rust-std-${wasmTarget}"
 
         rpath="$out/lib:${stdenv.cc.libc}/lib:${libgcc}/lib:${zlib}/lib"
@@ -122,14 +124,14 @@ let
   # default in penpot/render-wasm/_build_env.  Handed to the skia-bindings
   # build script, which accepts file:// URLs for exactly this purpose.
   skiaBinaries = fetchurl {
-    url = "https://github.com/penpot/skia-binaries/releases/download/0.93.1/skia-binaries-319323662b1685a112f5-${wasmTarget}-gl-svg-textlayout-binary-cache-webp.tar.gz";
-    hash = "sha256-kwqI/Cg2c0JrzDKOAnselx+JgSPjhn/y7wS40DpDTx0=";
+    url = "https://github.com/penpot/skia-binaries/releases/download/0.153.3/skia-binaries-b7f043e0b1e2a850e702-${wasmTarget}-gl-svg-textlayout-binary-cache-webp-pdf-simd-ljmp-wasm.tar.gz";
+    hash = "sha256-ZYuMIEZmYf2+jYBAN3wiNxfN78y/+6EbUVtzLgfDmdQ=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "penpot-render-wasm-cargo-deps";
     src = penpot + "/render-wasm";
-    hash = "sha256-AjUbCtdG/Sg83jGLuUHif+oJMaj9N5zsfb+Ycshu0sw=";
+    hash = "sha256-PufFPv9yFZB9cHTVQ2/SJgwRtDZkuPfEWSo6zkYdvxY=";
   };
 
   # Common emcc flags, verbatim from penpot/render-wasm/_build_env, plus
@@ -141,6 +143,9 @@ let
     "--no-entry"
     "--js-library"
     "src/js/wapi.js"
+    "-msimd128"
+    "-fwasm-exceptions"
+    "-sSUPPORT_LONGJMP=wasm"
     "-sMALLOC=dlmalloc"
     "-sINVOKE_RUN=0"
     "-sALLOW_TABLE_GROWTH=0"
@@ -150,11 +155,10 @@ let
     "-sERROR_ON_UNDEFINED_SYMBOLS=0"
     "-sMAX_WEBGL_VERSION=2"
     "-sEXPORT_NAME=createRustSkiaModule"
-    "-sEXPORTED_RUNTIME_METHODS=GL,UTF8ToString,stringToUTF8,HEAPU8,HEAP32,HEAPU32,HEAPF32"
+    "-sEXPORTED_RUNTIME_METHODS=GL,UTF8ToString,stringToUTF8,HEAPU8,HEAP32,HEAPU32,HEAPF32,stackSave,stackRestore"
     # node/worker are needed by the wasm-based exporter; web for the frontend.
     "-sENVIRONMENT=web,worker,node"
     "-sMODULARIZE=1"
-    "-sDISABLE_EXCEPTION_CATCHING=1"
     "-sFILESYSTEM=0"
     "-sEXPORT_ES6=1"
   ];
@@ -187,6 +191,7 @@ let
 
       env = {
         CARGO_BUILD_TARGET = wasmTarget;
+        RUSTFLAGS = "-C target-feature=+simd128";
         SKIA_BINARIES_URL = "file://${skiaBinaries}";
         EMCC_CFLAGS = lib.concatStringsSep " " (
           (if isFrontend then [ "-O3" ] else [ "-Oz" ]) ++ [ "-sASSERTIONS=0" ] ++ emccCommonFlags

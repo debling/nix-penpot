@@ -151,47 +151,39 @@ def normalize_member(name: str, data: bytes) -> bytes:
     return data
 
 
-def _rewrite(source, target):
-    zin = zipfile.ZipFile(source)
+def normalize_archive(zin, zout) -> int:
+    """Copy every entry from zin to zout with the replicated semantics."""
     if any(n.startswith("META-INF/") and n.endswith(".SF") for n in zin.namelist()):
         # Signed jar: normalization would break the signature.
-        return False, 0
+        return -1
 
-    with zipfile.ZipFile(target, "w") as zout:
-        written = 0
-        for item in sorted(zin.infolist(), key=lambda i: order_key(i.filename)):
-            if dropped(item.filename):
-                continue
-            data = normalize_member(item.filename, zin.read(item.filename))
-            date_time = canonical_tuple(item.filename)
-            info = zipfile.ZipInfo(item.filename, date_time=date_time)
-            info.compress_type = item.compress_type
-            info.external_attr = item.external_attr
-            info.internal_attr = item.internal_attr
-            info.create_system = 3
-            info.extra = normalize_extra(item.extra, item.filename)
-            zout.writestr(info, data)
-            written += 1
-    return True, written
+    written = 0
+    for item in sorted(zin.infolist(), key=lambda i: order_key(i.filename)):
+        if dropped(item.filename):
+            continue
+        data = normalize_member(item.filename, zin.read(item.filename))
+        info = zipfile.ZipInfo(item.filename, date_time=canonical_tuple(item.filename))
+        info.compress_type = item.compress_type
+        info.external_attr = item.external_attr
+        info.internal_attr = item.internal_attr
+        info.create_system = 3
+        info.extra = normalize_extra(item.extra, item.filename)
+        zout.writestr(info, data)
+        written += 1
+    return written
+
+
+def _rewrite(source, target):
+    with zipfile.ZipFile(source) as zin, zipfile.ZipFile(target, "w") as zout:
+        written = normalize_archive(zin, zout)
+    return written >= 0, max(written, 0)
 
 
 def normalize_jar_bytes(data: bytes) -> bytes:
     buffer = io.BytesIO()
-    with zipfile.ZipFile(io.BytesIO(data)) as zin:
-        if any(n.startswith("META-INF/") and n.endswith(".SF") for n in zin.namelist()):
-            return data
-        with zipfile.ZipFile(buffer, "w") as zout:
-            for item in sorted(zin.infolist(), key=lambda i: order_key(i.filename)):
-                if dropped(item.filename):
-                    continue
-                info = zipfile.ZipInfo(item.filename, date_time=canonical_tuple(item.filename))
-                info.compress_type = item.compress_type
-                info.external_attr = item.external_attr
-                info.internal_attr = item.internal_attr
-                info.create_system = 3
-                info.extra = normalize_extra(item.extra, item.filename)
-                zout.writestr(info, normalize_member(item.filename, zin.read(item.filename)))
-    return buffer.getvalue()
+    with zipfile.ZipFile(io.BytesIO(data)) as zin, zipfile.ZipFile(buffer, "w") as zout:
+        written = normalize_archive(zin, zout)
+    return data if written < 0 else buffer.getvalue()
 
 
 def main() -> int:

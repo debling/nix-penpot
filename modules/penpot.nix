@@ -39,24 +39,36 @@ let
   # /internal/assets alias).
   assetsDir = cfg.storage.fs.directory;
 
-  # Which components to start.
   exporterEnabled = cfg.exporter.enable;
   mcpEnabled = cfg.mcp.enable;
   adminConsoleEnabled = cfg.adminConsole.enable;
 
-  # How the backend and the frontend vhost reach the admin console. The
-  # container runs with host networking, so its port is on the host.
+  # The admin console image takes its listen address from HOST/PORT (the
+  # container gets them below); the vhost proxies it under /admin-console.
   adminConsoleUri = "http://127.0.0.1:${toString cfg.adminConsole.port}";
+
+  # The public URI as a string ("" when unset); the assertion below is the
+  # designed error for the missing case, so dependent values degrade to
+  # empty instead of crashing the eval with a type error.
+  publicUri = if cfg.publicUri == null then "" else cfg.publicUri;
 
   # The URI at which the vhost is reachable from the host itself (used by
   # the exporter and the admin console to fetch pages from the frontend).
-  vhostInternalUri = "http://${vhostName}${optionalString hasListenPort ":${toString parsedPublicUri.port}"}";
+  vhostInternalUri =
+    if vhostName == null then
+      ""
+    else
+      "http://${vhostName}${optionalString hasListenPort ":${toString parsedPublicUri.port}"}";
 
   # Parse "scheme://host[:port][/path][?query]" into components, or null.
   parseUri =
     uri:
     let
-      m = builtins.match "[a-zA-Z][a-zA-Z0-9+.-]*://([^/:?#]+)(:([0-9]+))?(/[^?#]*)?(\\?.*)?" uri;
+      m =
+        if uri == null then
+          null
+        else
+          builtins.match "[a-zA-Z][a-zA-Z0-9+.-]*://([^/:?#]+)(:([0-9]+))?(/[^?#]*)?(\\?.*)?" uri;
     in
     if m == null then
       null
@@ -67,7 +79,9 @@ let
         path = builtins.elemAt m 3;
       };
 
-  isHttpUri = lib.hasPrefix "http://" (lib.toLower cfg.publicUri);
+  # Guarded on null so a missing publicUri surfaces as the module's own
+  # assertion instead of a type error from these helpers.
+  isHttpUri = cfg.publicUri != null && lib.hasPrefix "http://" (lib.toLower cfg.publicUri);
   parsedPublicUri = parseUri cfg.publicUri;
   vhostName = if parsedPublicUri != null then parsedPublicUri.host else null;
   hasListenPort =
@@ -88,7 +102,7 @@ let
         (optionalString (penpotFlags != "")
           ''var penpotFlags = "${lib.escape [ ''\"'' ''\\'' ] penpotFlags}";''
         )
-        ''var penpotPublicURI = "${lib.escape [ ''\"'' ''\\'' ] cfg.publicUri}";''
+        ''var penpotPublicURI = "${lib.escape [ ''\"'' ''\\'' ] publicUri}";''
         (optionalString (cfg.oidc.name != null)
           ''var penpotOIDCName = "${lib.escape [ ''\"'' ''\\'' ] cfg.oidc.name}";''
         )
@@ -100,7 +114,7 @@ let
   # Extra flags derived from the module configuration, always appended after
   # the user-provided ones. `lib.unique` guards against duplicates when the
   # user already sets one of the derived flags.
-  derivedFlags = concatStringsSep " " (
+  penpotFlags = concatStringsSep " " (
     lib.unique (
       cfg.flags
       ++ optional (smtpConfigured) "enable-smtp"
@@ -110,7 +124,6 @@ let
       ++ optional (!adminConsoleEnabled) "disable-admin-console"
     )
   );
-  penpotFlags = derivedFlags;
 
   databaseCreateLocally = cfg.database.createLocally;
   databaseUri = "postgresql://127.0.0.1/${cfg.database.name}";
@@ -151,7 +164,7 @@ let
 
   backendEnv = {
     PENPOT_FLAGS = penpotFlags;
-    PENPOT_PUBLIC_URI = cfg.publicUri;
+    PENPOT_PUBLIC_URI = publicUri;
     PENPOT_HTTP_SERVER_MAX_BODY_SIZE = toString cfg.httpMaxBodySize;
     # Loopback-only: the nginx vhost is the only intended client. Override
     # via `services.penpot.environment` for split deployments.
@@ -206,7 +219,7 @@ let
 
   exporterEnv = {
     PENPOT_FLAGS = penpotFlags;
-    PENPOT_PUBLIC_URI = cfg.publicUri;
+    PENPOT_PUBLIC_URI = publicUri;
     PENPOT_INTERNAL_URI = cfg.exporter.internalUri;
     PENPOT_REDIS_URI = redisUri;
     PENPOT_TEMPDIR = "/run/penpot-exporter";
@@ -217,10 +230,6 @@ let
     # browser pool ("ResourceRequest timed out"). Point HOME at the unit's
     # writable RuntimeDirectory instead.
     HOME = "/run/penpot-exporter";
-    # NOTE: the exporter's http server ignores this variable (it always
-    # binds all interfaces); loopback isolation is enforced by the unit's
-    # IPAddressAllow/IPAddressDeny below.
-    PENPOT_HTTP_SERVER_HOST = "127.0.0.1";
   }
   // cfg.environment;
 
@@ -234,39 +243,39 @@ let
   // cfg.environment;
 
   # --- Secret handling ------------------------------------------------------
-  # All credentials are sourced from files through systemd's LoadCredential
-  # mechanism. Each unit loads only the credentials it needs and its
-  # `script` preamble exports them under the PENPOT_*/AWS_* names the
-  # services expect. Values are stripped of CR/LF so multi-line secret
-  # files cannot corrupt the environment.
+  # Credentials are sourced from files via systemd's LoadCredential
+  # mechanism and exported under the PENPOT_*/AWS_* names the services
+  # expect. Values are stripped of CR/LF so multi-line secret files cannot
+  # corrupt the environment.
 
-  backendCredentials = [
-    "secret-key:${cfg.secretKeyFile}"
-  ]
-  ++ optional (cfg.database.passwordFile != null) "database-password:${cfg.database.passwordFile}"
-  ++ optional (cfg.smtp.passwordFile != null) "smtp-password:${cfg.smtp.passwordFile}"
-  ++ optional (
-    cfg.storage.backend == "s3" && cfg.storage.s3.secretAccessKeyFile != null
-  ) "s3-secret-key:${cfg.storage.s3.secretAccessKeyFile}";
+  # credential name -> file; null entries are skipped.
+  secretFiles = {
+    "secret-key" = cfg.secretKeyFile;
+    "database-password" = cfg.database.passwordFile;
+    "smtp-password" = cfg.smtp.passwordFile;
+    "s3-secret-key" = if cfg.storage.backend == "s3" then cfg.storage.s3.secretAccessKeyFile else null;
+  };
+
+  activeSecrets = lib.filterAttrs (_: file: file != null) secretFiles;
+
+  secretEnv = {
+    "secret-key" = "PENPOT_SECRET_KEY";
+    "database-password" = "PENPOT_DATABASE_PASSWORD";
+    "smtp-password" = "PENPOT_SMTP_PASSWORD";
+    "s3-secret-key" = "AWS_SECRET_ACCESS_KEY";
+  };
+
+  # Shell snippet exporting `name`'s value from its credential file.
+  loadSecret =
+    name: ''export ${secretEnv.${name}}="$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/${name}")"'';
+
+  backendCredentials = lib.mapAttrsToList (name: file: "${name}:${file}") activeSecrets;
 
   exporterCredentials = [ "secret-key:${cfg.secretKeyFile}" ];
 
-  loadSecretKeySnippet = ''
-    export PENPOT_SECRET_KEY="$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/secret-key")"
-  '';
-
-  backendLoadSecretsSnippet = ''
-    ${loadSecretKeySnippet}
-    ${optionalString (cfg.database.passwordFile != null) ''
-      export PENPOT_DATABASE_PASSWORD="$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/database-password")"
-    ''}
-    ${optionalString (cfg.smtp.passwordFile != null) ''
-      export PENPOT_SMTP_PASSWORD="$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/smtp-password")"
-    ''}
-    ${optionalString (cfg.storage.backend == "s3" && cfg.storage.s3.secretAccessKeyFile != null) ''
-      export AWS_SECRET_ACCESS_KEY="$(tr -d '\r\n' < "$CREDENTIALS_DIRECTORY/s3-secret-key")"
-    ''}
-  '';
+  backendLoadSecretsSnippet = concatStringsSep "\n" (
+    lib.mapAttrsToList (name: _: loadSecret name) activeSecrets
+  );
 
   # Hardening shared by all Penpot services; each unit's serviceConfig
   # merges this and adds its own settings.
@@ -306,7 +315,7 @@ let
     add_header X-Frame-Options SAMEORIGIN always;
   '';
 
-  nginxVhost = mkIf cfg.nginx.enable {
+  nginxVhost = mkIf (cfg.nginx.enable && vhostName != null) {
     services.nginx.enable = mkDefault true;
     # Host-wide (the option only exists at this level); mkDefault lets the
     # user override it.
@@ -397,6 +406,11 @@ let
             '';
           };
 
+          "= /.well-known/oauth-authorization-server/api/mcp/oauth" = {
+            proxyPass = backendUri;
+            recommendedProxySettings = true;
+          };
+
           "^~ /api" = {
             proxyPass = "${backendUri}/api";
             recommendedProxySettings = true;
@@ -471,14 +485,17 @@ let
             recommendedProxySettings = true;
           };
         })
-        # Upstream nginx-admin-console-locations.conf.template. ^~ keeps the
-        # admin console's static assets away from the cache-header regex
-        # location above (upstream nests this location inside `location /`,
-        # which shields it the same way).
+        # Upstream nginx-admin-console-locations.conf.template. The Admin Console
+        # is served at the root of its own server, so strip the /admin-console
+        # prefix before proxying. ^~ keeps its static assets away from the
+        # cache-header regex location above.
         (mkIf adminConsoleEnabled {
           "^~ /admin-console" = {
             proxyPass = adminConsoleUri;
             recommendedProxySettings = true;
+            extraConfig = ''
+              rewrite "^/admin-console(?:/(.*))?$" /$1 break;
+            '';
           };
         })
       ];
@@ -765,7 +782,7 @@ in
                     `penpot` systemd state directory by default; the nginx
                     vhost serves it through the `/internal/assets` alias.
                   '';
-                  type = types.str;
+                  type = types.path;
                   default = "/var/lib/penpot/assets";
                 };
               };
@@ -928,7 +945,8 @@ in
         the backend calls that depend on it fail without it. It is closed
         source and only distributed as a container image, so this module
         runs it through `virtualisation.oci-containers` (podman) with host
-        networking. Setting
+        networking, listening on the loopback at
+        {option}`services.penpot.adminConsole.port`. Setting
         {option}`services.penpot.adminConsole.enable` to false adds the
         upstream `disable-admin-console` flag and skips the container.
       '';
@@ -945,9 +963,10 @@ in
           };
           port = mkOption {
             description = ''
-              Port the admin console listens on. Host networking exposes it
-              on the host; the default firewall keeps a non-loopback bind
-              off the LAN.
+              Port the admin console listens on. It binds the loopback only
+              (the container gets `HOST=127.0.0.1` and `PORT` set to this
+              value); the vhost proxies it under `/admin-console`. Change
+              it if something else on the host already uses the default.
             '';
             type = types.port;
             default = 3000;
@@ -1083,7 +1102,7 @@ in
           LoadCredential = exporterCredentials;
         };
         script = ''
-          ${loadSecretKeySnippet}
+          ${loadSecret "secret-key"}
           exec ${lib.getExe cfg.package.exporter}
         '';
       };
@@ -1115,8 +1134,8 @@ in
 
     {
       # The admin console only ships as a container image (upstream does not
-      # publish its source). Host networking keeps it on the host loopback,
-      # so it reaches PostgreSQL and the vhost like the native services do.
+      # publish its source). Host networking lets it reach PostgreSQL and the
+      # vhost like the native services; HOST pins its listener to loopback.
       virtualisation.oci-containers.containers.penpot-admin-console = mkIf adminConsoleEnabled {
         image = cfg.adminConsole.image;
         # Default unit name would be podman-<name>; the secret/env wiring
@@ -1125,6 +1144,13 @@ in
         autoStart = true;
         environmentFiles = [ "/run/penpot-admin-console/env" ];
         extraOptions = [ "--network=host" ];
+        # adapter-node reads both; pinning HOST keeps the console off the
+        # LAN interfaces (with host networking it would otherwise bind
+        # 0.0.0.0, like any other host process).
+        environment = {
+          HOST = "127.0.0.1";
+          PORT = toString cfg.adminConsole.port;
+        };
       };
 
       # The container reads its configuration from an env file rendered on
@@ -1135,14 +1161,13 @@ in
         serviceConfig = {
           RuntimeDirectory = "penpot-admin-console";
           RuntimeDirectoryMode = "0700";
-          LoadCredential = [
-            "secret-key:${cfg.secretKeyFile}"
-          ]
-          ++ optional (cfg.database.passwordFile != null) "database-password:${cfg.database.passwordFile}";
+          LoadCredential = lib.mapAttrsToList (name: file: "${name}:${file}") (
+            lib.filterAttrs (name: _: name == "secret-key" || name == "database-password") activeSecrets
+          );
         };
         preStart = ''
           {
-            echo "PENPOT_PUBLIC_URI=${cfg.publicUri}"
+            echo "PENPOT_PUBLIC_URI=${publicUri}"
             echo "PENPOT_INTERNAL_URI=${cfg.adminConsole.internalUri}"
             echo "PENPOT_DATABASE_URI=${databaseUriFinal}"
             ${optionalString (databaseCreateLocally || cfg.database.username != null) ''

@@ -22,14 +22,12 @@
   subSrc,
   stdenv,
   stdenvNoCC,
-  runCommand,
   nodejs_24,
   pnpm_12,
   clojure,
   jdk25_headless,
   rsync,
   patchelf,
-  fetchPnpmDeps,
   pnpmConfigHook,
   # Named renderWasm (not `wasm`) so pkgs.callPackage cannot auto-fill it
   # with nixpkgs' unrelated `pkgs.wasm` (the OCaml interpreter).
@@ -55,58 +53,25 @@ let
 
   # One pnpm store per workspace (fetched once, reused for the offline
   # installs in the main build via pnpmConfigHook).
-  #
-  # Upstream workspaces share a `storeDir: ../.pnpm-store`; our fetches and
-  # consumer installs are per-workspace, so strip that line before the
-  # fixed-output fetch (the main build removes it again in postPatch).
-  patchedPnpmSrc =
-    name: wsrc:
-    # Named "source" (see the note on `mcpSrcP` in mcp.nix): the deps FOD
-    # relies on the dir-source unpack landing at /build/source so that
-    # sourceRoot = "source/<workspace>" resolves.
-    runCommand "source" { } ''
-      mkdir "$out"
-      cp -r "${wsrc}"/. "$out"/
-      chmod -R u+w "$out"
-      find "$out" -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
-    '';
-
-  fetchWorkspaceDeps =
-    pname: sourceRoot: wsrc: hash:
-    fetchPnpmDeps {
-      inherit pname sourceRoot hash;
-      pnpm = pnpm_12;
-      fetcherVersion = 5;
-      src = patchedPnpmSrc pname wsrc;
-    };
+  pnpmWorkspace = callPackage ./pnpm-workspace.nix { };
 
   frontendPnpmDeps =
-    fetchWorkspaceDeps "penpot-frontend-frontend" "source/frontend" frontendSrc
-      "sha256-fKEAyVjY1QorQq8pRzCQnFYxHuR3RGAbZ1LUrPTtyGQ=";
+    pnpmWorkspace.fetchWorkspaceDeps "penpot-frontend-frontend" "source/frontend" frontendSrc
+      "sha256-hJ272QENiysmogJ3nxQiQhcmHBSSwA75/lxOUM5NteQ=";
   pluginsPnpmDeps =
-    fetchWorkspaceDeps "penpot-frontend-plugins" "source/plugins" pluginsSrc
-      "sha256-1vUipi0PfganTwLTzl4vEcM81Fq9Pt4Ax385xdzD5Pc=";
+    pnpmWorkspace.fetchWorkspaceDeps "penpot-frontend-plugins" "source/plugins" pluginsSrc
+      "sha256-06mmzmHjnNheRwSV3DUvBc6H0+CP7cKN8/XPksLSJN0=";
   mcpPnpmDeps =
-    fetchWorkspaceDeps "penpot-frontend-mcp" "source/mcp" mcpSrc
-      "sha256-lnlJL9Yd7PsAKlTi/5xngWhmefMLsOf9C71FXzdbcT4=";
+    pnpmWorkspace.fetchWorkspaceDeps "penpot-frontend-mcp" "source/mcp" mcpSrc
+      "sha256-59qzEnQPrx4hc3tKfMXmABaOUC7fZ8kBNxWoSHqIK/Y=";
 
-  # Upstream's deps.edn passes --sun-misc-unsafe-memory-access=allow, which
-  # needs a newer JDK than the one the clojure CLI wrapper ships with.
+  # Upstream's JVM flags need JDK >= 23; nixpkgs' default clojure CLI
+  # bundles JDK 21.
   clojureJdk25 = clojure.override { jdk = jdk25_headless; };
 
   # Upstream leaves a few dev deps on "RELEASE"; pin them so the lockfile
   # generation and the (offline) shadow-cljs build resolve the same
   # deterministic, purely local maven versions.
-  pinDepsEdn = ''
-    sed -i frontend/deps.edn \
-      -e 's|binaryage/devtools {:mvn/version "RELEASE"}|binaryage/devtools {:mvn/version "1.0.7"}|' \
-      -e 's|org.clojure/tools.namespace {:mvn/version "RELEASE"}|org.clojure/tools.namespace {:mvn/version "1.5.1"}|' \
-      -e 's|com.bhauman/rebel-readline {:mvn/version "RELEASE"}|com.bhauman/rebel-readline {:mvn/version "0.1.11"}|'
-  '';
-
-  # Offline Clojure dependencies: eval-time cache from deps-lock.json
-  # (no fixed-output derivation) + fake-git shim + short-SHA expansion.
-  # Resolution runs offline from the cache on every build; no cpcache needed.
   cljOffline = callPackage ./clj-offline.nix { };
 in
 stdenvNoCC.mkDerivation {
@@ -114,8 +79,8 @@ stdenvNoCC.mkDerivation {
   inherit version;
   inherit src;
 
-  # Local carries of upstream plugin API fixes (see the patches for the
-  # upstream issue references). Remove once the `penpot` input contains them.
+  # Local carry of an upstream plugin API fix. Remove once the `penpot`
+  # input contains it.
   patches = [
     ./patches/plugin-library-name-path.patch
   ];
@@ -136,9 +101,10 @@ stdenvNoCC.mkDerivation {
   dontPnpmConfigure = true;
 
   postPatch = ''
-    ${pinDepsEdn}
-    # Upstream's shared pnpm storeDir would redirect the offline installs
-    # away from the fetched per-workspace stores.
+    substituteInPlace frontend/deps.edn \
+      --replace-fail 'binaryage/devtools {:mvn/version "RELEASE"}' 'binaryage/devtools {:mvn/version "1.0.7"}' \
+      --replace-fail 'org.clojure/tools.namespace {:mvn/version "RELEASE"}' 'org.clojure/tools.namespace {:mvn/version "1.5.1"}' \
+      --replace-fail 'com.bhauman/rebel-readline {:mvn/version "RELEASE"}' 'com.bhauman/rebel-readline {:mvn/version "0.1.11"}'
     find . -name pnpm-workspace.yaml -exec sed -i '/^storeDir:/d' {} +
   '';
 
@@ -180,32 +146,32 @@ stdenvNoCC.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
-    # 1. render-wasm artifacts.
+    # render-wasm artifacts.
     mkdir -p frontend/src/app/render_wasm/api frontend/resources/public/js/worker
     install -m644 ${renderWasm}/render-wasm.js ${renderWasm}/render-wasm.wasm frontend/resources/public/js/
     install -m644 ${renderWasm}/worker/render.js frontend/resources/public/js/worker/render.js
     install -m644 ${renderWasm}/shared.js frontend/src/app/render_wasm/api/shared.js
 
-    # 2. MCP plugin.
+    # MCP plugin.
     (cd mcp && WS_URI=/mcp/ws pnpm run --filter mcp-plugin build)
 
-    # 3. Official plugins.
+    # Official plugins.
     (cd plugins/libs/plugins-runtime && pnpm run build)
     (cd plugins && pnpm run build:plugins)
 
-    # 3b. UI library the cljs build links against (shadow-cljs resolves
+    # UI library the cljs build links against (shadow-cljs resolves
     # `@penpot/ui` from packages/ui/dist, which the offline install
     # leaves unbuilt).
     (cd frontend/packages/ui && pnpm run build)
 
-    # 4. Main cljs build, resolving offline from the eval-time clj-nix cache.
+    # Main cljs build, resolving offline from the eval-time clj-nix cache.
     ${cljOffline.setup}
 
     (cd frontend && pnpm run build:app:main)
     (cd frontend && pnpm run build:app:libs)
     (cd frontend && pnpm run build:app:assets)
 
-    # 5. Finalize the compiled assets (the dist assembly itself happens in
+    # Finalize the compiled assets (the dist assembly itself happens in
     # installPhase).
     sed -i "s|\./render.js|./render.js?version=$version|g" frontend/resources/public/js/worker/main*.js
 
@@ -222,11 +188,6 @@ stdenvNoCC.mkDerivation {
     rsync -a mcp/packages/plugin/dist/ $out/dist/plugins/mcp/
     echo "$version" > $out/dist/version.txt
     install -m644 ${penpot}/LICENSE $out/dist/LICENSE
-
-    # The NixOS module re-renders flags into the config template at system
-    # build time; upstream also serves it from dist/js/config.js.
-    install -m644 ${penpot}/docker/images/files/config.js $out/config.js
-    install -m644 ${penpot}/docker/images/files/config.js $out/dist/js/config.js
 
     runHook postInstall
   '';

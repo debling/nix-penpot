@@ -11,7 +11,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    penpot.url = "github:penpot/penpot/2.19.1";
+    penpot.url = "github:penpot/penpot/2.20.0";
     penpot.flake = false;
 
     # Clojure dependency locking (deps-lock.json) + eval-time dep cache
@@ -51,17 +51,14 @@
         system:
         import nixpkgs {
           inherit system;
-          overlays = [
-            # Provides mk-deps-cache, fake-git, deps-lock, clj-builder.
-            clj-nix.overlays.default
-          ];
+          overlays = [ clj-nix.overlays.default ];
         };
 
       penpotVersion =
         # Upstream leaves package.json's version stale ("2.17.0"), so pin
         # the real release here; keep in sync with the `penpot` input.
         # Changing this also changes asset version-tag URLs.
-        "2.19.1";
+        "2.20.0";
     in
     {
       lib = {

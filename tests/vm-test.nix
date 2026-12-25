@@ -5,7 +5,6 @@
 }:
 {
   name = "penpot";
-  meta.maintainers = with lib.maintainers; [ ];
 
   nodes.machine =
     { lib, ... }:
@@ -96,6 +95,11 @@
         "http://127.0.0.1:6061/api/export/readyz"
     )
     assert "jsonrpc" in http("http://localhost:8080/mcp/stream", mcp_init, fail=False)
+
+    # MCP OAuth authorization-server metadata discovery via the vhost.
+    assert "authorization_endpoint" in http(
+        "http://localhost:8080/.well-known/oauth-authorization-server/api/mcp/oauth"
+    )
 
     # Administrative CLI bootstrap path (no email roundtrip): the
     # penpot-manage tool ships on the machine PATH and talks to the backend

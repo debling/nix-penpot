@@ -50,8 +50,8 @@ Then enable it:
 
 That is a complete deployment: PostgreSQL and Valkey are provisioned
 locally, the nginx vhost is generated, and the exporter + MCP services
-run behind it. Secrets are passed as files through systemd credentials
-generate the master key once with:
+run behind it. Secrets are passed as files through systemd credentials.
+Generate the master key once with:
 
 ```bash
 openssl rand -base64 64 | tr -d '\n' > /run/secrets/penpot-secret-key
@@ -90,15 +90,18 @@ through it (see the snippet above); it also lets you override the packages
 Since 2.19 the admin console is enabled by default and the backend calls
 that depend on it fail without it. It is closed source and only
 distributed as a container image, so the module runs the official
-`penpotapp/admin-console` image through podman with host networking, and
-the frontend vhost proxies it under `/admin-console`. It is on by
+`penpotapp/admin-console` image through podman, listening on the loopback
+at `services.penpot.adminConsole.port` (default 3000; set a free port if
+something else on the host already uses it), and the frontend vhost
+proxies it under `/admin-console`. It is on by
 default; set `services.penpot.adminConsole.enable = false` to run
 without it (this adds the upstream `disable-admin-console` flag), which
 is also what hosts without Docker Hub access need. The image tag
 follows the Penpot version and can be overridden with
 `services.penpot.adminConsole.image`. Note the image is the one
-component the VM test never exercises (the test VM runs with the
-console disabled, since it cannot pull from Docker Hub).
+component the headless test VM never exercises (it runs with the console
+disabled, since it cannot pull from Docker Hub); the demo VM below does
+run it.
 
 ## Users and admins
 
@@ -145,9 +148,10 @@ curl http://127.0.0.1:8080/          # the UI
 ```
 
 Register a user through the UI to log in (see [Users and
-admins](#users-and-admins)). The VM provisions everything locally, it
-is a sandbox, safe to throw away. (Needs ~3 GB RAM; KVM speeds it up
-if available.)
+admins](#users-and-admins)). The VM provisions the stack locally except
+the closed-source admin-console image, which it pulls from Docker Hub on
+first boot; it is a sandbox, safe to throw away. (Needs ~3 GB RAM; KVM
+speeds it up if available.)
 
 ## Tests and development
 
@@ -164,8 +168,8 @@ a new tag in `flake.nix`). Then regenerate the Clojure dependency lock:
 
 ```bash
 # 1. copy the penpot source somewhere writable and re-apply the RELEASE
-#    pins from packages/frontend.nix (pinDepsEdn) so the lock matches
-#    exactly what the builds resolve
+#    pins from packages/frontend.nix (the postPatch substituteInPlace
+#    calls) so the lock matches exactly what the builds resolve
 # 2. from that copy, run the clj-nix lock generator over the built modules:
 nix run github:jlesquembre/clj-nix/<pinned-rev>#deps-lock -- \
   --deps-include backend/deps.edn --deps-include common/deps.edn \
@@ -185,8 +189,23 @@ cache — no network fetches, no hash drift. pnpm stores under
 on a bump, set their `hash` to `lib.fakeHash`, build, and copy the `got:`
 hash.
 
-Two upgrade notes carried over from upstream:
+Upgrade notes carried over from upstream:
 
+- **2.20.0 database migrations & snapshot API.** Partitions `file_change`,
+  adds `file_data.storage_object_id` FK, and moves audit-log consumers to
+  per-consumer cursors. Small/medium instances migrate automatically on
+  boot; large instances (hundreds of GB) must follow the
+  [unified 2.20.0 upgrade runbook](https://github.com/penpot/penpot/blob/staging/operations/2.20.0-unified.md)
+  beforehand. Instances using `:audit-log-archive` or `:audit-log-gc` in
+  2.19 must perform the consumer handover (runbook §1.4) regardless of
+  size. Snapshot RPC methods now require `file-id`.
+- **2.20.0 `legacy-db` backend read-only.**
+  `PENPOT_FILE_DATA_BACKEND=legacy-db` is read-only (mapped to `db` with a
+  warning at startup); remove the variable if set.
+- **2.19.2/.3 file migration repair.** The 2.19.0 file migration could
+  insert nil shape entries for dangling child references, which blocked
+  opening the affected files. 2.19.3 no longer inserts them and cleans up
+  existing ones automatically on load; no operator action needed.
 - **2.19.0 database migration.** File payloads moved from `file_change`
   to `file_data`; small and medium instances migrate automatically on
   first boot, but large ones (millions of snapshots, hundreds of GB in

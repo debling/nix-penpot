@@ -3,10 +3,6 @@
 # through `clojure.main`, shipped with the log4j2 config and the onboarding
 # template files mapped from the pinned penpot-files flake input.
 #
-# The uberjar is repacked by packages/jar-strip-deterministic.py (in the penpot
-# checkout), replacing stripJavaArchivesHook, whose reorder is O(n^2) and took
-# ~32 minutes on this jar.
-#
 # Output contract:
 #   $out/share/penpot-backend/{penpot.jar,log4j2.xml,version.txt,manage.py}
 #   $out/share/penpot-backend/builtin-templates/
@@ -49,17 +45,15 @@ let
   # sfnt2woff/woff2sfnt are not in nixpkgs; see backend-woff-tools.nix.
   woff-tools = callPackage ./backend-woff-tools.nix { };
 
-  # The clojure CLI with a JDK matching the runtime (upstream run.sh flags
-  # need >= 24; the nixpkgs default CLI bundles JDK 21).
+  # The clojure CLI with a JDK matching the runtime — upstream images ship
+  # Zulu 26 and run.sh's flags need >= 24; nixpkgs' default CLI bundles
+  # JDK 21.
   clojureJdk25 = clojure.override { jdk = jdk25_headless; };
 
   magickPolicy = callPackage ./imagemagick-policy.nix { inherit penpot; };
 
   pythonEnv = python3.withPackages (ps: [ ps.tabulate ]);
 
-  # NOTE: upstream's docker image runs Zulu JDK 26; any JDK >= 24
-  # satisfies the run.sh flags, so the nixpkgs JDK 25 is used here. Revisit
-  # when bumping the penpot input.
   # Binaries the backend shells out to at runtime (image/font processing),
   # baked into the wrapper's PATH.
   # util-linux: provides prlimit; upstream runs font-processing subprocesses
@@ -151,16 +145,13 @@ stdenv.mkDerivation {
     cljOffline.fake-git
     cljOffline.clj-builder
     makeWrapper
-    # Repacks the jar deterministically during fixup. Replaces
-    # stripJavaArchivesHook, whose O(n^2) member reorder needs ~32 minutes on
-    # this jar (54000 entries); see jarNormalizer above.
+    # Runs jarNormalizer on the uberjar during fixup.
     python3
   ];
 
   configurePhase = ''
     runHook preConfigure
 
-    # Offline dependency resolution from the eval-time clj-nix cache.
     ${cljOffline.setup}
 
     runHook postConfigure
@@ -180,58 +171,57 @@ stdenv.mkDerivation {
     runHook postBuild
   '';
 
-  installPhase = /* sh */ ''
-        runHook preInstall
+  installPhase = ''
+    runHook preInstall
 
-        share="$out/share/penpot-backend"
-        mkdir -p "$share" "$out/bin"
+    share="$out/share/penpot-backend"
+    mkdir -p "$share" "$out/bin"
 
-        install -Dm644 backend/target/penpot.jar "$share/penpot.jar"
-        install -Dm644 backend/resources/log4j2.xml "$share/log4j2.xml"
-        cp -r "${builtinTemplates}/templates" "$share/builtin-templates"
-        echo "$version" > "$share/version.txt"
+    install -Dm644 backend/target/penpot.jar "$share/penpot.jar"
+    install -Dm644 backend/resources/log4j2.xml "$share/log4j2.xml"
+    cp -r "${builtinTemplates}/templates" "$share/builtin-templates"
+    echo "$version" > "$share/version.txt"
 
-        # Deterministic repack (see jarNormalizer). The uber task stamps
-        # entries with wall-clock time, so this can't be skipped.
-        python3 ${jarNormalizer} "$share/penpot.jar"
+    # Deterministic repack (see jarNormalizer). The uber task stamps
+    # entries with wall-clock time, so this can't be skipped.
+    python3 ${jarNormalizer} "$share/penpot.jar"
 
-        # manage.py hardcodes the prepl endpoint as the argparse default; patch
-        # it to honor the PREPL_URI environment variable instead.
-        install -Dm755 backend/scripts/manage.py "$share/manage.py"
-        substituteInPlace "$share/manage.py" \
-          --replace-fail 'import argparse' 'import argparse
+    # manage.py hardcodes the prepl endpoint as the argparse default; patch
+    # it to honor the PREPL_URI environment variable instead.
+    install -Dm755 backend/scripts/manage.py "$share/manage.py"
+    substituteInPlace "$share/manage.py" \
+      --replace-fail 'import argparse' 'import argparse
     import os' \
-          --replace-fail 'default="tcp://localhost:6063"' 'default=os.environ.get("PREPL_URI", "tcp://localhost:6063")'
+      --replace-fail 'default="tcp://localhost:6063"' 'default=os.environ.get("PREPL_URI", "tcp://localhost:6063")'
 
-        # Flags mirror backend/scripts/run.template.sh, except
-        # --add-opens=java.base/java.nio (not upstream; needed by
-        # yetti/lettuce for direct NIO buffer access on modern JDKs).
-        # $JAVA_OPTS and $PENPOT_ENTRYPOINT are embedded verbatim by
-        # makeWrapper and expand at runtime, like in the upstream run.sh.
-        makeWrapper "${jdk25_headless}/bin/java" "$out/bin/penpot-backend" \
-          --chdir "$share" \
-          --prefix PATH : "${runtimeBinPath}" \
-          --set MAGICK_CONFIGURE_PATH "${magickPolicy}/etc/ImageMagick-7" \
-          --set-default PENPOT_ENTRYPOINT app.main \
-          --add-flags '-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager' \
-          --add-flags '-Dlog4j2.configurationFile=log4j2.xml' \
-          --add-flags '-XX:-OmitStackTraceInFastThrow' \
-          --add-flags '--sun-misc-unsafe-memory-access=allow' \
-          --add-flags '--enable-native-access=ALL-UNNAMED' \
-          --add-flags '--add-opens=java.base/java.nio=ALL-UNNAMED' \
-          --add-flags '--enable-preview' \
-          --add-flags '$JAVA_OPTS' \
-          --add-flags '-jar penpot.jar -m $PENPOT_ENTRYPOINT'
+    # Flags mirror backend/scripts/run.template.sh, except
+    # --add-opens=java.base/java.nio (not upstream; needed by
+    # yetti/lettuce for direct NIO buffer access on modern JDKs).
+    # $JAVA_OPTS and $PENPOT_ENTRYPOINT are embedded verbatim by
+    # makeWrapper and expand at runtime, like in the upstream run.sh.
+    makeWrapper "${jdk25_headless}/bin/java" "$out/bin/penpot-backend" \
+      --chdir "$share" \
+      --prefix PATH : "${runtimeBinPath}" \
+      --set MAGICK_CONFIGURE_PATH "${magickPolicy}/etc/ImageMagick-7" \
+      --set-default PENPOT_ENTRYPOINT app.main \
+      --add-flags '-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager' \
+      --add-flags '-Dlog4j2.configurationFile=log4j2.xml' \
+      --add-flags '-XX:-OmitStackTraceInFastThrow' \
+      --add-flags '--sun-misc-unsafe-memory-access=allow' \
+      --add-flags '--enable-native-access=ALL-UNNAMED' \
+      --add-flags '--add-opens=java.base/java.nio=ALL-UNNAMED' \
+      --add-flags '--enable-preview' \
+      --add-flags '$JAVA_OPTS' \
+      --add-flags '-jar penpot.jar -m $PENPOT_ENTRYPOINT'
 
-        makeWrapper "${pythonEnv}/bin/python" "$out/bin/penpot-manage" \
-          --add-flags "$share/manage.py"
+    makeWrapper "${pythonEnv}/bin/python" "$out/bin/penpot-manage" \
+      --add-flags "$share/manage.py"
 
-        runHook postInstall
+    runHook postInstall
   '';
 
   passthru = {
-    inherit builtinTemplates;
-    version = version;
+    inherit version;
   };
 
   meta = {
