@@ -35,6 +35,7 @@
   zlib,
   penpot,
   version,
+  subSrc,
 }:
 let
   # Rust version pinned by upstream's devenv (1.99.0, released 2026-10-01).
@@ -128,9 +129,11 @@ let
     hash = "sha256-ZYuMIEZmYf2+jYBAN3wiNxfN78y/+6EbUVtzLgfDmdQ=";
   };
 
+  renderWasmSrc = "${subSrc penpot [ "render-wasm" ]}/render-wasm";
+
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "penpot-render-wasm-cargo-deps";
-    src = penpot + "/render-wasm";
+    src = renderWasmSrc;
     hash = "sha256-PufFPv9yFZB9cHTVQ2/SJgwRtDZkuPfEWSo6zkYdvxY=";
   };
 
@@ -163,6 +166,38 @@ let
     "-sEXPORT_ES6=1"
   ];
 
+  # Pre-build the non-debug SIMD + Wasm-EH Emscripten sysroot archives once
+  # (nixpkgs' cache only ships *-debug*.a). Shared by both flavors so neither
+  # recompiles ~1,160 C/C++ sysroot files on every penpot bump.
+  emccSysrootCache =
+    let
+      stubFlags = lib.concatStringsSep " " (
+        lib.filter (f: f != "--js-library" && f != "src/js/wapi.js") emccCommonFlags
+      );
+    in
+    runCommand "penpot-render-wasm-emcc-cache" { nativeBuildInputs = [ emscripten ]; } ''
+      mkdir -p "$out"
+      cp -r --reflink=auto "${emscripten}/share/emscripten/cache/." "$out/"
+      chmod -R u+w "$out/"
+      export EM_CACHE="$out"
+      export HOME="$TMPDIR/home"
+      mkdir -p "$HOME"
+
+      cat > "$TMPDIR/stub.cpp" <<'EOF'
+      #include <cstdlib>
+      #include <iostream>
+      extern "C" void penpot_sysroot_stub() {
+        void *p = std::malloc(1);
+        std::cout << p;
+        std::free(p);
+      }
+      EOF
+      for opt in -O3 -Oz; do
+        em++ "$opt" -sASSERTIONS=0 ${stubFlags} -o "$TMPDIR/stub.js" "$TMPDIR/stub.cpp"
+      done
+      rm -rf "$out/build"
+    '';
+
   # Builds one flavor of the renderer.  Upstream drives both flavors through
   # render-wasm/build + _build_env; the differences are the cargo profile
   # (--release vs --profile size) and the emcc optimization level.
@@ -181,18 +216,20 @@ let
       pname = "penpot-render-wasm" + lib.optionalString (!isFrontend) "-export";
       inherit version;
 
-      src = penpot + "/render-wasm";
+      src = renderWasmSrc;
 
       nativeBuildInputs = [
         rustToolchain
         emscripten
-        esbuild
-      ];
+      ]
+      ++ lib.optional isFrontend esbuild;
 
       env = {
         CARGO_BUILD_TARGET = wasmTarget;
         RUSTFLAGS = "-C target-feature=+simd128";
         SKIA_BINARIES_URL = "file://${skiaBinaries}";
+        EM_CACHE = emccSysrootCache;
+        EM_FROZEN_CACHE = "1";
         EMCC_CFLAGS = lib.concatStringsSep " " (
           (if isFrontend then [ "-O3" ] else [ "-Oz" ]) ++ [ "-sASSERTIONS=0" ] ++ emccCommonFlags
         );
@@ -206,19 +243,11 @@ let
         export CC_wasm32_unknown_emscripten=emcc
         export AR_wasm32_unknown_emscripten=emar
 
-        # emcc needs a writable cache; seed it from the store copy so the
-        # sysroot libraries are not rebuilt.
-        export EM_CACHE="$PWD/emcc-cache"
-        cp -r --reflink=auto "${emscripten}/share/emscripten/cache/." "$EM_CACHE/"
-        chmod -R u+w "$EM_CACHE/"
-
         # Point cargo at the vendored crates; fetchCargoVendor's config
         # ships with a @vendor@ placeholder to fill in.
-        cp -r --reflink=auto "${cargoDeps}" ./cargo-vendor
-        chmod -R u+w ./cargo-vendor
         mkdir -p .cargo
         substitute "${cargoDeps}/.cargo/config.toml" .cargo/config.toml \
-          --subst-var-by vendor "$PWD/cargo-vendor"
+          --subst-var-by vendor "${cargoDeps}"
 
         cargo build ${cargoProfileFlag} --offline
 

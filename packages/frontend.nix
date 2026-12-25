@@ -31,7 +31,7 @@
   pnpmConfigHook,
   # Named renderWasm (not `wasm`) so pkgs.callPackage cannot auto-fill it
   # with nixpkgs' unrelated `pkgs.wasm` (the OCaml interpreter).
-  renderWasm ? callPackage ./render-wasm.nix { inherit penpot version; },
+  renderWasm ? callPackage ./render-wasm.nix { inherit penpot version subSrc; },
   mcpPnpmDeps ? (callPackage ./mcp.nix { inherit penpot version subSrc; }).passthru.pnpmDeps,
 }:
 

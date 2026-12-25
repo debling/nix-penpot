@@ -36,7 +36,7 @@
   tlwg,
   # Named renderWasm so pkgs.callPackage cannot auto-fill it with nixpkgs'
   # unrelated `pkgs.wasm` (the OCaml interpreter).
-  renderWasm ? callPackage ./render-wasm.nix { inherit penpot version; },
+  renderWasm ? callPackage ./render-wasm.nix { inherit penpot version subSrc; },
 }:
 
 let

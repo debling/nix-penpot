@@ -95,6 +95,7 @@
           penpotRenderWasm = callPackage ./packages/render-wasm.nix {
             inherit penpot;
             version = penpotVersion;
+            inherit (self.lib) subSrc;
           };
           penpotMcp = callPackage ./packages/mcp.nix {
             inherit penpot;
